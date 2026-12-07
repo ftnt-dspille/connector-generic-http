@@ -3,7 +3,7 @@
   "data": [
     {
       "@type": "WorkflowCollection",
-      "name": "Sample - Generic HTTP - 1.0.0",
+      "name": "Sample - Generic HTTP - 3.1.1",
       "description": "HTTP sample playbooks demonstrate get, post, put, head, delete, patch, option requests",
       "visible": true,
       "image": "/api/3/images/5b47a8030d9fd7065b6ba8d1",
