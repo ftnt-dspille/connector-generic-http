@@ -5,9 +5,9 @@
   "publisher": "Fortinet",
   "cs_approved": true,
   "cs_compatible": true,
-  "version": "3.1.1",
+  "version": "3.1.2",
   "category": "HTTP Requests",
-  "help_online": "",
+  "help_online": "https://github.com/ftnt-dspille/connector-generic-http#readme",
   "icon_small_name": "HTTP_Connector_small.png",
   "icon_large_name": "HTTP_Connector_medium.png",
   "ingestion_supported": true,
@@ -623,9 +623,22 @@
         }
       ],
       "output_schema": {
-        "status_code": 0,
-        "headers": {},
-        "body": {}
+        "type": "object",
+        "properties": {
+          "status_code": {
+            "type": "integer"
+          },
+          "headers": {
+            "type": "object"
+          },
+          "body": {
+            "description": "Parsed body: JSON object or array when the response is JSON, text for text/xml/html content types, null when the body is empty"
+          },
+          "content_base64": {
+            "type": "string",
+            "description": "Raw response bytes as base64; present only in raw_response mode"
+          }
+        }
       }
     },
     {
@@ -703,9 +716,22 @@
         }
       ],
       "output_schema": {
-        "status_code": 0,
-        "headers": {},
-        "body": {}
+        "type": "object",
+        "properties": {
+          "status_code": {
+            "type": "integer"
+          },
+          "headers": {
+            "type": "object"
+          },
+          "body": {
+            "description": "Parsed body: JSON object or array when the response is JSON, text for text/xml/html content types, null when the body is empty"
+          },
+          "content_base64": {
+            "type": "string",
+            "description": "Raw response bytes as base64; present only in raw_response mode"
+          }
+        }
       }
     },
     {
@@ -809,9 +835,22 @@
         }
       ],
       "output_schema": {
-        "status_code": 0,
-        "headers": {},
-        "body": {}
+        "type": "object",
+        "properties": {
+          "status_code": {
+            "type": "integer"
+          },
+          "headers": {
+            "type": "object"
+          },
+          "body": {
+            "description": "Parsed body: JSON object or array when the response is JSON, text for text/xml/html content types, null when the body is empty"
+          },
+          "content_base64": {
+            "type": "string",
+            "description": "Raw response bytes as base64; present only in raw_response mode"
+          }
+        }
       }
     },
     {
@@ -886,9 +925,22 @@
         }
       ],
       "output_schema": {
-        "status_code": 0,
-        "headers": {},
-        "body": {}
+        "type": "object",
+        "properties": {
+          "status_code": {
+            "type": "integer"
+          },
+          "headers": {
+            "type": "object"
+          },
+          "body": {
+            "description": "Parsed body: JSON object or array when the response is JSON, text for text/xml/html content types, null when the body is empty"
+          },
+          "content_base64": {
+            "type": "string",
+            "description": "Raw response bytes as base64; present only in raw_response mode"
+          }
+        }
       }
     },
     {
@@ -963,9 +1015,22 @@
         }
       ],
       "output_schema": {
-        "status_code": 0,
-        "headers": {},
-        "body": {}
+        "type": "object",
+        "properties": {
+          "status_code": {
+            "type": "integer"
+          },
+          "headers": {
+            "type": "object"
+          },
+          "body": {
+            "description": "Parsed body: JSON object or array when the response is JSON, text for text/xml/html content types, null when the body is empty"
+          },
+          "content_base64": {
+            "type": "string",
+            "description": "Raw response bytes as base64; present only in raw_response mode"
+          }
+        }
       }
     },
     {
@@ -1039,9 +1104,22 @@
         }
       ],
       "output_schema": {
-        "status_code": 0,
-        "headers": {},
-        "body": {}
+        "type": "object",
+        "properties": {
+          "status_code": {
+            "type": "integer"
+          },
+          "headers": {
+            "type": "object"
+          },
+          "body": {
+            "description": "Parsed body: JSON object or array when the response is JSON, text for text/xml/html content types, null when the body is empty"
+          },
+          "content_base64": {
+            "type": "string",
+            "description": "Raw response bytes as base64; present only in raw_response mode"
+          }
+        }
       }
     },
     {
@@ -1072,8 +1150,22 @@
         }
       ],
       "output_schema": {
-        "status_code": 0,
-        "headers": {}
+        "type": "object",
+        "properties": {
+          "status_code": {
+            "type": "integer"
+          },
+          "headers": {
+            "type": "object"
+          },
+          "body": {
+            "description": "Parsed body: JSON object or array when the response is JSON, text for text/xml/html content types, null when the body is empty"
+          },
+          "content_base64": {
+            "type": "string",
+            "description": "Raw response bytes as base64; present only in raw_response mode"
+          }
+        }
       }
     },
     {
@@ -1104,9 +1196,22 @@
         }
       ],
       "output_schema": {
-        "status_code": 0,
-        "headers": {},
-        "body": {}
+        "type": "object",
+        "properties": {
+          "status_code": {
+            "type": "integer"
+          },
+          "headers": {
+            "type": "object"
+          },
+          "body": {
+            "description": "Parsed body: JSON object or array when the response is JSON, text for text/xml/html content types, null when the body is empty"
+          },
+          "content_base64": {
+            "type": "string",
+            "description": "Raw response bytes as base64; present only in raw_response mode"
+          }
+        }
       }
     },
     {
@@ -1250,9 +1355,20 @@
         }
       ],
       "output_schema": {
-        "items": [],
-        "pages_fetched": 0,
-        "truncated": false
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "description": "Every item collected across the fetched pages"
+          },
+          "pages_fetched": {
+            "type": "integer"
+          },
+          "truncated": {
+            "type": "boolean",
+            "description": "True when the walk stopped at max_pages with pages possibly remaining"
+          }
+        }
       }
     },
     {
@@ -1386,8 +1502,16 @@
         }
       ],
       "output_schema": {
-        "records": [],
-        "count": 0
+        "type": "object",
+        "properties": {
+          "records": {
+            "type": "array",
+            "description": "Flat list of records shaped for the ingest mapping"
+          },
+          "count": {
+            "type": "integer"
+          }
+        }
       }
     },
     {
@@ -1561,13 +1685,36 @@
         }
       ],
       "output_schema": {
-        "status_code": 0,
-        "headers": {},
-        "body": {},
-        "uploaded": {
-          "filename": "",
-          "bytes": 0,
-          "mode": ""
+        "type": "object",
+        "properties": {
+          "status_code": {
+            "type": "integer"
+          },
+          "headers": {
+            "type": "object"
+          },
+          "body": {
+            "description": "Parsed body: JSON object or array when the response is JSON, text for text/xml/html content types, null when the body is empty"
+          },
+          "content_base64": {
+            "type": "string",
+            "description": "Raw response bytes as base64; present only in raw_response mode"
+          },
+          "uploaded": {
+            "type": "object",
+            "properties": {
+              "filename": {
+                "type": "string"
+              },
+              "bytes": {
+                "type": "integer"
+              },
+              "mode": {
+                "type": "string",
+                "description": "multipart, binary or raw upload mode used"
+              }
+            }
+          }
         }
       }
     },
@@ -1715,13 +1862,33 @@
         }
       ],
       "output_schema": {
-        "status_code": 0,
-        "headers": {},
-        "downloaded": {
-          "filename": "",
-          "bytes": 0,
-          "attachment": {},
-          "file_path": ""
+        "type": "object",
+        "properties": {
+          "status_code": {
+            "type": "integer"
+          },
+          "headers": {
+            "type": "object"
+          },
+          "downloaded": {
+            "type": "object",
+            "properties": {
+              "filename": {
+                "type": "string"
+              },
+              "bytes": {
+                "type": "integer"
+              },
+              "attachment": {
+                "type": "object",
+                "description": "Attachment record created on the platform (create_attachment mode)"
+              },
+              "file_path": {
+                "type": "string",
+                "description": "Path of the downloaded file on the integration agent (no-attachment mode)"
+              }
+            }
+          }
         }
       }
     }

@@ -29,6 +29,7 @@ There are a lot of fields. Most you can ignore. This README is a map: pick your 
 - [Download File action](#download-file-action)
 - [Scheduled Data Ingestion](#scheduled-data-ingestion)
 - [Reading the output](#reading-the-output)
+- [Sample playbooks](#sample-playbooks)
 - [Common gotchas](#common-gotchas)
 
 ## TL;DR: which fields do I actually need?
@@ -457,6 +458,22 @@ FSR always wraps connector output in `data`, so real content is always at `data.
 **Reducing the path with `response_path`:** set it on the action step and `data.body` becomes the hoisted value rather than the full response body. If `response_path=observables`, then `data.body` is the observables list directly, and `data.body[0]` is the first record.
 
 Use `response_path` when your playbook only cares about one sub-key and you want cleaner Jinja in downstream steps. Leave it blank when you need `status_code` or multiple keys from the body.
+
+---
+
+## Sample playbooks
+
+The package ships one sample collection, `Sample - Generic HTTP - 3.1.2`, with eleven playbooks. The four use-case playbooks are starting points a SOC can copy and point at real infrastructure; the seven method demos show each verb against the configured server.
+
+| Playbook | What it does | Operations it chains |
+|---|---|---|
+| Enrich: Resolve IP Context for an Indicator | Record action on an indicator: looks the value up at ipwho.is (no API key) and records the resolved country in the record's country field and posts the full context (city, operator, ASN) as a comment on the record. Swap the URL for your licensed intel API. | `http_get` → decision → code snippet → `update_record` |
+| Notify: Deliver a Case Summary to a Webhook | Validates the inputs, POSTs a shaped JSON payload, and reports the HTTP status the receiver answered. Point it at a Slack/Teams incoming webhook or any JSON endpoint; with no URL it delivers to a public echo endpoint for a demo run. | code snippet → `http_post` → decision |
+| Ingest: Pull a Threat Feed into Indicators | Fetches a JSON blocklist (default: abuse.ch Feodo Tracker C2 feed), bounds and de-duplicates it, skips values the platform already holds, and creates the rest as IP indicators tagged with the malware family. | `http_get` → code snippet → `find_record` → code snippet → `create_record` |
+| Digest: Walk a Paginated API and Summarise It | Walks a paginated JSON-array API (page-parameter mode, default: a public GitHub issue list) and summarises the rows: total, open versus other, newest titles. | `http_paginate` → code snippet |
+| HTTP GET/POST/PUT/PATCH/DELETE/HEAD/OPTIONS request | One demo per verb against the configured Server URL. | the verb's action |
+
+The playbook sources live in `playbooks/playbooks.yaml` (compiled to `playbooks.json` with the fsr_playbooks compiler: `fsrpb compile playbooks/playbooks.yaml -o playbooks/playbooks.json`). Replace the public endpoints with your own services before production use; the samples intentionally call only keyless public APIs so they run on any box.
 
 ---
 
