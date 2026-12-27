@@ -1,24 +1,33 @@
 {
   "type": "workflow_collections",
+  "macros": [],
+  "exported_tags": [],
   "data": [
     {
       "@type": "WorkflowCollection",
-      "name": "Sample - Generic HTTP - 3.1.1",
-      "description": "HTTP sample playbooks demonstrate get, post, put, head, delete, patch, option requests",
+      "name": "Sample - Generic HTTP - 3.1.2",
+      "description": "Sample playbooks for the Generic HTTP connector. The seven HTTP-method demos show each verb against the configured server; the four use-case playbooks are things a SOC actually runs: resolve geo and network context for an IP indicator, deliver a case summary to a webhook, pull a public C2 blocklist feed into indicators (de-duplicated), and walk a paginated API into a one-glance digest.",
       "visible": true,
-      "image": "/api/3/images/5b47a8030d9fd7065b6ba8d1",
+      "image": null,
+      "uuid": "580186fc-19ce-4829-811b-f1fbe07a95da",
+      "recordTags": [],
       "workflows": [
         {
           "@type": "Workflow",
-          "triggerLimit": null,
           "name": "HTTP DELETE request",
-          "description": "Perform HTTP DELETE request on configured server with provided input parameters",
-          "collection": "/api/3/workflow_collections/580186fc-19ce-4829-811b-f1fbe07a95da",
+          "aliasName": null,
           "tag": "#HTTP",
+          "recordTags": [],
+          "description": "Perform HTTP DELETE request on configured server with provided input parameters",
           "isActive": false,
+          "debug": false,
           "singleRecordExecution": false,
+          "remoteExecutableFlag": 0,
           "parameters": [],
           "synchronous": false,
+          "lastModifyDate": 1797389683,
+          "collection": "/api/3/workflow_collections/580186fc-19ce-4829-811b-f1fbe07a95da",
+          "versions": [],
           "triggerStep": "/api/3/workflow_steps/5ac399cf-74bb-4a5c-981f-6d3e8c1e9f1c",
           "steps": [
             {
@@ -32,12 +41,36 @@
                   "alerts"
                 ],
                 "inputVariables": [],
-                "step_variables": []
+                "step_variables": {
+                  "input": {
+                    "params": [],
+                    "records": "{{vars.input.records}}"
+                  }
+                },
+                "triggerOnSource": true,
+                "triggerOnReplicate": false,
+                "noRecordExecution": false,
+                "singleRecordExecution": true,
+                "__triggerLimit": true,
+                "executeButtonText": "Execute",
+                "showToasterMessage": {
+                  "visible": false,
+                  "messageVisible": true
+                },
+                "displayConditions": {
+                  "alerts": {
+                    "sort": [],
+                    "limit": 30,
+                    "logic": "AND",
+                    "filters": []
+                  }
+                }
               },
               "status": null,
-              "left": "20",
               "top": "20",
+              "left": "20",
               "stepType": "/api/3/workflow_step_types/f414d039-bb0d-4e59-9c39-a8f1e880b18a",
+              "group": null,
               "uuid": "5ac399cf-74bb-4a5c-981f-6d3e8c1e9f1c"
             },
             {
@@ -45,52 +78,65 @@
               "name": "HTTP DELETE request",
               "description": null,
               "arguments": {
-                "name": "Generic HTTP",
-                "config": "f5322f77-5d4e-4da9-a60f-f73fad83ab3f",
                 "params": {
                   "data": "",
                   "header": "",
                   "rest_api": "/api/",
-                  "parameter": "",
-                  "json_format": true
+                  "parameter": ""
                 },
-                "version": "1.0.0",
                 "connector": "generic-http",
                 "operation": "http_delete",
                 "operationTitle": "HTTP DELETE request",
-                "step_variables": []
+                "version": "3.1.1",
+                "name": "Generic HTTP",
+                "step_variables": [],
+                "pickFromTenant": false,
+                "config": ""
               },
               "status": null,
-              "left": "191",
               "top": "120",
+              "left": "191",
               "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
+              "group": null,
               "uuid": "85edfece-453e-4cd0-bdb8-5ec7ed332ff1"
             }
           ],
           "routes": [
             {
               "@type": "WorkflowRoute",
-              "uuid": "73279a9a-7b9a-4416-8fa5-6d483443d548",
               "name": "Alerts -> HTTP DELETE request",
+              "targetStep": "/api/3/workflow_steps/85edfece-453e-4cd0-bdb8-5ec7ed332ff1",
+              "sourceStep": "/api/3/workflow_steps/5ac399cf-74bb-4a5c-981f-6d3e8c1e9f1c",
               "label": null,
               "isExecuted": false,
-              "targetStep": "/api/3/workflow_steps/85edfece-453e-4cd0-bdb8-5ec7ed332ff1",
-              "sourceStep": "/api/3/workflow_steps/5ac399cf-74bb-4a5c-981f-6d3e8c1e9f1c"
+              "group": null,
+              "uuid": "e31f1e3a-285b-5dee-8325-ae4a446b26a6"
             }
           ],
-          "uuid": "43908eb0-c297-4d47-97b7-ebb248b96d84"
+          "groups": [],
+          "priority": "/api/3/picklists/9e8d41e4-8ada-4a2c-bd02-07f62c6d0a00",
+          "playbookOrigin": null,
+          "isEditable": true,
+          "uuid": "43908eb0-c297-4d47-97b7-ebb248b96d84",
+          "owners": [],
+          "isPrivate": false
         },
         {
           "@type": "Workflow",
-          "triggerLimit": null,
           "name": "HTTP HEAD request",
-          "description": "Perform HTTP HEAD request on configured server with provided input parameters",
-          "collection": "/api/3/workflow_collections/580186fc-19ce-4829-811b-f1fbe07a95da",
+          "aliasName": null,
           "tag": "#HTTP",
+          "recordTags": [],
+          "description": "Perform HTTP HEAD request on configured server with provided input parameters",
           "isActive": false,
+          "debug": false,
           "singleRecordExecution": false,
+          "remoteExecutableFlag": 0,
           "parameters": [],
           "synchronous": false,
+          "lastModifyDate": 1797389683,
+          "collection": "/api/3/workflow_collections/580186fc-19ce-4829-811b-f1fbe07a95da",
+          "versions": [],
           "triggerStep": "/api/3/workflow_steps/429857b6-900e-45c4-967b-7e04d6d022d4",
           "steps": [
             {
@@ -104,12 +150,36 @@
                   "alerts"
                 ],
                 "inputVariables": [],
-                "step_variables": []
+                "step_variables": {
+                  "input": {
+                    "params": [],
+                    "records": "{{vars.input.records}}"
+                  }
+                },
+                "triggerOnSource": true,
+                "triggerOnReplicate": false,
+                "noRecordExecution": false,
+                "singleRecordExecution": true,
+                "__triggerLimit": true,
+                "executeButtonText": "Execute",
+                "showToasterMessage": {
+                  "visible": false,
+                  "messageVisible": true
+                },
+                "displayConditions": {
+                  "alerts": {
+                    "sort": [],
+                    "limit": 30,
+                    "logic": "AND",
+                    "filters": []
+                  }
+                }
               },
               "status": null,
-              "left": "20",
               "top": "20",
+              "left": "20",
               "stepType": "/api/3/workflow_step_types/f414d039-bb0d-4e59-9c39-a8f1e880b18a",
+              "group": null,
               "uuid": "429857b6-900e-45c4-967b-7e04d6d022d4"
             },
             {
@@ -117,52 +187,63 @@
               "name": "HTTP HEAD request",
               "description": null,
               "arguments": {
-                "name": "Generic HTTP",
-                "config": "f5322f77-5d4e-4da9-a60f-f73fad83ab3f",
                 "params": {
-                  "data": "",
                   "header": "",
-                  "rest_api": "/api/",
-                  "parameter": "",
-                  "json_format": true
+                  "rest_api": "/api/"
                 },
-                "version": "1.0.0",
                 "connector": "generic-http",
                 "operation": "http_head",
                 "operationTitle": "HTTP HEAD request",
-                "step_variables": []
+                "version": "3.1.1",
+                "name": "Generic HTTP",
+                "step_variables": [],
+                "pickFromTenant": false,
+                "config": ""
               },
               "status": null,
-              "left": "220",
               "top": "130",
+              "left": "220",
               "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
+              "group": null,
               "uuid": "88abe0e1-cd1b-4385-b904-2f482de05219"
             }
           ],
           "routes": [
             {
               "@type": "WorkflowRoute",
-              "uuid": "7602ee28-147c-4209-b770-8c5a169e637f",
               "name": "Alerts -> HTTP HEAD request",
+              "targetStep": "/api/3/workflow_steps/88abe0e1-cd1b-4385-b904-2f482de05219",
+              "sourceStep": "/api/3/workflow_steps/429857b6-900e-45c4-967b-7e04d6d022d4",
               "label": null,
               "isExecuted": false,
-              "targetStep": "/api/3/workflow_steps/88abe0e1-cd1b-4385-b904-2f482de05219",
-              "sourceStep": "/api/3/workflow_steps/429857b6-900e-45c4-967b-7e04d6d022d4"
+              "group": null,
+              "uuid": "fb652bba-0b01-5dac-a0b5-a7ab7eb03daa"
             }
           ],
-          "uuid": "cec4003a-cb86-4798-8444-0a78c15ac26d"
+          "groups": [],
+          "priority": "/api/3/picklists/9e8d41e4-8ada-4a2c-bd02-07f62c6d0a00",
+          "playbookOrigin": null,
+          "isEditable": true,
+          "uuid": "cec4003a-cb86-4798-8444-0a78c15ac26d",
+          "owners": [],
+          "isPrivate": false
         },
         {
           "@type": "Workflow",
-          "triggerLimit": null,
           "name": "HTTP OPTIONS Request",
-          "description": "Perform HTTP OPTIONS request on configured server with provided input parameters",
-          "collection": "/api/3/workflow_collections/580186fc-19ce-4829-811b-f1fbe07a95da",
+          "aliasName": null,
           "tag": "#HTTP",
+          "recordTags": [],
+          "description": "Perform HTTP OPTIONS request on configured server with provided input parameters",
           "isActive": false,
+          "debug": false,
           "singleRecordExecution": false,
+          "remoteExecutableFlag": 0,
           "parameters": [],
           "synchronous": false,
+          "lastModifyDate": 1797389683,
+          "collection": "/api/3/workflow_collections/580186fc-19ce-4829-811b-f1fbe07a95da",
+          "versions": [],
           "triggerStep": "/api/3/workflow_steps/4a823f82-5801-47fb-91cf-560150b52e5c",
           "steps": [
             {
@@ -176,12 +257,36 @@
                   "alerts"
                 ],
                 "inputVariables": [],
-                "step_variables": []
+                "step_variables": {
+                  "input": {
+                    "params": [],
+                    "records": "{{vars.input.records}}"
+                  }
+                },
+                "triggerOnSource": true,
+                "triggerOnReplicate": false,
+                "noRecordExecution": false,
+                "singleRecordExecution": true,
+                "__triggerLimit": true,
+                "executeButtonText": "Execute",
+                "showToasterMessage": {
+                  "visible": false,
+                  "messageVisible": true
+                },
+                "displayConditions": {
+                  "alerts": {
+                    "sort": [],
+                    "limit": 30,
+                    "logic": "AND",
+                    "filters": []
+                  }
+                }
               },
               "status": null,
-              "left": "20",
               "top": "20",
+              "left": "20",
               "stepType": "/api/3/workflow_step_types/f414d039-bb0d-4e59-9c39-a8f1e880b18a",
+              "group": null,
               "uuid": "4a823f82-5801-47fb-91cf-560150b52e5c"
             },
             {
@@ -189,54 +294,65 @@
               "name": "HTTP OPTIONS Request",
               "description": null,
               "arguments": {
-                "name": "Generic HTTP",
-                "config": "f5322f77-5d4e-4da9-a60f-f73fad83ab3f",
-                "params": {
-                  "data": "",
-                  "header": "",
-                  "rest_api": "/api/",
-                  "parameter": "",
-                  "json_format": true
+                "step_variables": {
+                  "output_data": "{{vars.result}}"
                 },
-                "version": "1.0.0",
+                "params": {
+                  "header": "",
+                  "rest_api": "/api/"
+                },
                 "connector": "generic-http",
                 "operation": "http_options",
                 "operationTitle": "HTTP OPTIONS Request",
-                "step_variables": {
-                  "output_data": "{{vars.result}}"
-                }
+                "version": "3.1.1",
+                "name": "Generic HTTP",
+                "pickFromTenant": false,
+                "config": ""
               },
               "status": null,
-              "left": "209",
               "top": "140",
+              "left": "209",
               "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
+              "group": null,
               "uuid": "5eecc799-1de1-44dc-a6ee-fe95ddb72dd0"
             }
           ],
           "routes": [
             {
               "@type": "WorkflowRoute",
-              "uuid": "db5e9f40-d5ac-42bf-b976-e2c5dbb47d9d",
               "name": "Alerts -> HTTP OPTIONS Request",
+              "targetStep": "/api/3/workflow_steps/5eecc799-1de1-44dc-a6ee-fe95ddb72dd0",
+              "sourceStep": "/api/3/workflow_steps/4a823f82-5801-47fb-91cf-560150b52e5c",
               "label": null,
               "isExecuted": false,
-              "targetStep": "/api/3/workflow_steps/5eecc799-1de1-44dc-a6ee-fe95ddb72dd0",
-              "sourceStep": "/api/3/workflow_steps/4a823f82-5801-47fb-91cf-560150b52e5c"
+              "group": null,
+              "uuid": "600bea47-9969-5452-8a57-aee793aaa2bd"
             }
           ],
-          "uuid": "a6bb6d10-545f-4ec4-bb4e-9fb682628bbf"
+          "groups": [],
+          "priority": "/api/3/picklists/9e8d41e4-8ada-4a2c-bd02-07f62c6d0a00",
+          "playbookOrigin": null,
+          "isEditable": true,
+          "uuid": "a6bb6d10-545f-4ec4-bb4e-9fb682628bbf",
+          "owners": [],
+          "isPrivate": false
         },
         {
           "@type": "Workflow",
-          "triggerLimit": null,
           "name": "HTTP PATCH request",
-          "description": "Perform HTTP PATCH request on configured server with provided input parameters",
-          "collection": "/api/3/workflow_collections/580186fc-19ce-4829-811b-f1fbe07a95da",
+          "aliasName": null,
           "tag": "#HTTP",
+          "recordTags": [],
+          "description": "Perform HTTP PATCH request on configured server with provided input parameters",
           "isActive": false,
+          "debug": false,
           "singleRecordExecution": false,
+          "remoteExecutableFlag": 0,
           "parameters": [],
           "synchronous": false,
+          "lastModifyDate": 1797389683,
+          "collection": "/api/3/workflow_collections/580186fc-19ce-4829-811b-f1fbe07a95da",
+          "versions": [],
           "triggerStep": "/api/3/workflow_steps/12d22676-9e30-44be-ac1e-96cf3da8fc33",
           "steps": [
             {
@@ -250,12 +366,36 @@
                   "alerts"
                 ],
                 "inputVariables": [],
-                "step_variables": []
+                "step_variables": {
+                  "input": {
+                    "params": [],
+                    "records": "{{vars.input.records}}"
+                  }
+                },
+                "triggerOnSource": true,
+                "triggerOnReplicate": false,
+                "noRecordExecution": false,
+                "singleRecordExecution": true,
+                "__triggerLimit": true,
+                "executeButtonText": "Execute",
+                "showToasterMessage": {
+                  "visible": false,
+                  "messageVisible": true
+                },
+                "displayConditions": {
+                  "alerts": {
+                    "sort": [],
+                    "limit": 30,
+                    "logic": "AND",
+                    "filters": []
+                  }
+                }
               },
               "status": null,
-              "left": "20",
               "top": "20",
+              "left": "20",
               "stepType": "/api/3/workflow_step_types/f414d039-bb0d-4e59-9c39-a8f1e880b18a",
+              "group": null,
               "uuid": "12d22676-9e30-44be-ac1e-96cf3da8fc33"
             },
             {
@@ -263,52 +403,65 @@
               "name": "HTTP PATCH request",
               "description": null,
               "arguments": {
-                "name": "Generic HTTP",
-                "config": "f5322f77-5d4e-4da9-a60f-f73fad83ab3f",
                 "params": {
                   "data": "",
                   "header": "",
                   "rest_api": "/api/",
-                  "parameter": "",
-                  "json_format": true
+                  "parameter": ""
                 },
-                "version": "1.0.0",
                 "connector": "generic-http",
                 "operation": "http_patch",
                 "operationTitle": "HTTP PATCH request",
-                "step_variables": []
+                "version": "3.1.1",
+                "name": "Generic HTTP",
+                "step_variables": [],
+                "pickFromTenant": false,
+                "config": ""
               },
               "status": null,
-              "left": "220",
               "top": "111",
+              "left": "220",
               "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
+              "group": null,
               "uuid": "1bcd6b17-b580-4dfc-9fb8-d5d6a01f2ecf"
             }
           ],
           "routes": [
             {
               "@type": "WorkflowRoute",
-              "uuid": "0c47bde6-ae9d-4549-9de6-7d77e7057a46",
               "name": "Alerts -> HTTP PATCH request",
+              "targetStep": "/api/3/workflow_steps/1bcd6b17-b580-4dfc-9fb8-d5d6a01f2ecf",
+              "sourceStep": "/api/3/workflow_steps/12d22676-9e30-44be-ac1e-96cf3da8fc33",
               "label": null,
               "isExecuted": false,
-              "targetStep": "/api/3/workflow_steps/1bcd6b17-b580-4dfc-9fb8-d5d6a01f2ecf",
-              "sourceStep": "/api/3/workflow_steps/12d22676-9e30-44be-ac1e-96cf3da8fc33"
+              "group": null,
+              "uuid": "e7c70d33-0521-5c5b-ae6b-af7a9b51f4c8"
             }
           ],
-          "uuid": "17acb97a-8e10-4177-9883-3f7c434d2c5b"
+          "groups": [],
+          "priority": "/api/3/picklists/9e8d41e4-8ada-4a2c-bd02-07f62c6d0a00",
+          "playbookOrigin": null,
+          "isEditable": true,
+          "uuid": "17acb97a-8e10-4177-9883-3f7c434d2c5b",
+          "owners": [],
+          "isPrivate": false
         },
         {
           "@type": "Workflow",
-          "triggerLimit": null,
           "name": "HTTP PUT Request",
-          "description": "Perform HTTP PUT request on configured server with provided input parameters",
-          "collection": "/api/3/workflow_collections/580186fc-19ce-4829-811b-f1fbe07a95da",
+          "aliasName": null,
           "tag": "#HTTP",
+          "recordTags": [],
+          "description": "Perform HTTP PUT request on configured server with provided input parameters",
           "isActive": false,
+          "debug": false,
           "singleRecordExecution": false,
+          "remoteExecutableFlag": 0,
           "parameters": [],
           "synchronous": false,
+          "lastModifyDate": 1797389683,
+          "collection": "/api/3/workflow_collections/580186fc-19ce-4829-811b-f1fbe07a95da",
+          "versions": [],
           "triggerStep": "/api/3/workflow_steps/f3b76d58-389f-41da-9c88-a949d6cbfe15",
           "steps": [
             {
@@ -316,25 +469,26 @@
               "name": "HTTP PUT Request",
               "description": null,
               "arguments": {
-                "name": "Generic HTTP",
-                "config": "f5322f77-5d4e-4da9-a60f-f73fad83ab3f",
                 "params": {
                   "data": "",
                   "header": "",
                   "rest_api": "/api/",
-                  "parameter": "",
-                  "json_format": true
+                  "parameter": ""
                 },
-                "version": "1.0.0",
                 "connector": "generic-http",
                 "operation": "http_put",
                 "operationTitle": "HTTP PUT Request",
-                "step_variables": []
+                "version": "3.1.1",
+                "name": "Generic HTTP",
+                "step_variables": [],
+                "pickFromTenant": false,
+                "config": ""
               },
               "status": null,
-              "left": "192",
               "top": "100",
+              "left": "192",
               "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
+              "group": null,
               "uuid": "46bdce36-9fb9-426f-a988-5385d2d4eebc"
             },
             {
@@ -348,39 +502,75 @@
                   "alerts"
                 ],
                 "inputVariables": [],
-                "step_variables": []
+                "step_variables": {
+                  "input": {
+                    "params": [],
+                    "records": "{{vars.input.records}}"
+                  }
+                },
+                "triggerOnSource": true,
+                "triggerOnReplicate": false,
+                "noRecordExecution": false,
+                "singleRecordExecution": true,
+                "__triggerLimit": true,
+                "executeButtonText": "Execute",
+                "showToasterMessage": {
+                  "visible": false,
+                  "messageVisible": true
+                },
+                "displayConditions": {
+                  "alerts": {
+                    "sort": [],
+                    "limit": 30,
+                    "logic": "AND",
+                    "filters": []
+                  }
+                }
               },
               "status": null,
-              "left": "20",
               "top": "20",
+              "left": "20",
               "stepType": "/api/3/workflow_step_types/f414d039-bb0d-4e59-9c39-a8f1e880b18a",
+              "group": null,
               "uuid": "f3b76d58-389f-41da-9c88-a949d6cbfe15"
             }
           ],
           "routes": [
             {
               "@type": "WorkflowRoute",
-              "uuid": "1fd50d89-72ec-4c21-ab7f-c6e3d816ff50",
               "name": "Alerts -> HTTP PUT Request",
+              "targetStep": "/api/3/workflow_steps/46bdce36-9fb9-426f-a988-5385d2d4eebc",
+              "sourceStep": "/api/3/workflow_steps/f3b76d58-389f-41da-9c88-a949d6cbfe15",
               "label": null,
               "isExecuted": false,
-              "targetStep": "/api/3/workflow_steps/46bdce36-9fb9-426f-a988-5385d2d4eebc",
-              "sourceStep": "/api/3/workflow_steps/f3b76d58-389f-41da-9c88-a949d6cbfe15"
+              "group": null,
+              "uuid": "b2300fef-b272-58b5-bd4c-ccd1ed59558c"
             }
           ],
-          "uuid": "0f234411-492b-4d6f-b71b-5f300834e988"
+          "groups": [],
+          "priority": "/api/3/picklists/9e8d41e4-8ada-4a2c-bd02-07f62c6d0a00",
+          "playbookOrigin": null,
+          "isEditable": true,
+          "uuid": "0f234411-492b-4d6f-b71b-5f300834e988",
+          "owners": [],
+          "isPrivate": false
         },
         {
           "@type": "Workflow",
-          "triggerLimit": null,
           "name": "HTTP GET Request",
-          "description": "Perform HTTP GET request on configured server with provided input parameters",
-          "collection": "/api/3/workflow_collections/580186fc-19ce-4829-811b-f1fbe07a95da",
+          "aliasName": null,
           "tag": "#HTTP",
+          "recordTags": [],
+          "description": "Perform HTTP GET request on configured server with provided input parameters",
           "isActive": false,
+          "debug": false,
           "singleRecordExecution": false,
+          "remoteExecutableFlag": 0,
           "parameters": [],
           "synchronous": false,
+          "lastModifyDate": 1797389683,
+          "collection": "/api/3/workflow_collections/580186fc-19ce-4829-811b-f1fbe07a95da",
+          "versions": [],
           "triggerStep": "/api/3/workflow_steps/0f385838-1b80-476e-9aad-e1a1c180f118",
           "steps": [
             {
@@ -394,12 +584,36 @@
                   "alerts"
                 ],
                 "inputVariables": [],
-                "step_variables": []
+                "step_variables": {
+                  "input": {
+                    "params": [],
+                    "records": "{{vars.input.records}}"
+                  }
+                },
+                "triggerOnSource": true,
+                "triggerOnReplicate": false,
+                "noRecordExecution": false,
+                "singleRecordExecution": true,
+                "__triggerLimit": true,
+                "executeButtonText": "Execute",
+                "showToasterMessage": {
+                  "visible": false,
+                  "messageVisible": true
+                },
+                "displayConditions": {
+                  "alerts": {
+                    "sort": [],
+                    "limit": 30,
+                    "logic": "AND",
+                    "filters": []
+                  }
+                }
               },
               "status": null,
-              "left": "20",
               "top": "20",
+              "left": "20",
               "stepType": "/api/3/workflow_step_types/f414d039-bb0d-4e59-9c39-a8f1e880b18a",
+              "group": null,
               "uuid": "0f385838-1b80-476e-9aad-e1a1c180f118"
             },
             {
@@ -407,53 +621,66 @@
               "name": "HTTP GET Request",
               "description": null,
               "arguments": {
-                "name": "Generic HTTP",
-                "config": "f5322f77-5d4e-4da9-a60f-f73fad83ab3f",
+                "step_variables": {
+                  "output_data": "{{vars.result}}"
+                },
                 "params": {
                   "header": "{\n  \"Content-Type\": \"text/html\"\n}",
                   "rest_api": "/users/",
-                  "parameter": "",
-                  "json_format": false
+                  "parameter": ""
                 },
-                "version": "1.0.0",
                 "connector": "generic-http",
                 "operation": "http_get",
                 "operationTitle": "HTTP GET Request",
-                "step_variables": {
-                  "output_data": "{{vars.result}}"
-                }
+                "version": "3.1.1",
+                "name": "Generic HTTP",
+                "pickFromTenant": false,
+                "config": ""
               },
               "status": null,
-              "left": "208",
               "top": "140",
+              "left": "208",
               "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
+              "group": null,
               "uuid": "118ec7d7-d452-48e1-89c8-b5fff42c5aa3"
             }
           ],
           "routes": [
             {
               "@type": "WorkflowRoute",
-              "uuid": "cf958afb-c3e9-4b03-a1c8-dfbe11ef2445",
               "name": "Alerts -> HTTP GET Request",
+              "targetStep": "/api/3/workflow_steps/118ec7d7-d452-48e1-89c8-b5fff42c5aa3",
+              "sourceStep": "/api/3/workflow_steps/0f385838-1b80-476e-9aad-e1a1c180f118",
               "label": null,
               "isExecuted": false,
-              "targetStep": "/api/3/workflow_steps/118ec7d7-d452-48e1-89c8-b5fff42c5aa3",
-              "sourceStep": "/api/3/workflow_steps/0f385838-1b80-476e-9aad-e1a1c180f118"
+              "group": null,
+              "uuid": "0b92ff31-ccc1-5d5b-a9e3-51652e8a9511"
             }
           ],
-          "uuid": "fd288493-8262-49e0-a8fc-461ff955575e"
+          "groups": [],
+          "priority": "/api/3/picklists/9e8d41e4-8ada-4a2c-bd02-07f62c6d0a00",
+          "playbookOrigin": null,
+          "isEditable": true,
+          "uuid": "fd288493-8262-49e0-a8fc-461ff955575e",
+          "owners": [],
+          "isPrivate": false
         },
         {
           "@type": "Workflow",
-          "triggerLimit": null,
           "name": "HTTP POST Request",
-          "description": "Perform HTTP POST request on configured server with provided input parameters",
-          "collection": "/api/3/workflow_collections/580186fc-19ce-4829-811b-f1fbe07a95da",
+          "aliasName": null,
           "tag": "#HTTP",
+          "recordTags": [],
+          "description": "Perform HTTP POST request on configured server with provided input parameters",
           "isActive": false,
+          "debug": false,
           "singleRecordExecution": false,
+          "remoteExecutableFlag": 0,
           "parameters": [],
           "synchronous": false,
+          "lastModifyDate": 1797389683,
+          "collection": "/api/3/workflow_collections/580186fc-19ce-4829-811b-f1fbe07a95da",
+          "versions": [],
           "triggerStep": "/api/3/workflow_steps/f4930e98-1351-4369-8ed1-0f54d6da8d5d",
           "steps": [
             {
@@ -461,27 +688,28 @@
               "name": "HTTP POST Request",
               "description": null,
               "arguments": {
-                "name": "Generic HTTP",
-                "config": "f5322f77-5d4e-4da9-a60f-f73fad83ab3f",
+                "step_variables": {
+                  "output_data": "{{vars.result}}"
+                },
                 "params": {
                   "data": "",
                   "header": "",
                   "rest_api": "/api/",
-                  "parameter": "",
-                  "json_format": true
+                  "parameter": ""
                 },
-                "version": "1.0.0",
                 "connector": "generic-http",
                 "operation": "http_post",
                 "operationTitle": "HTTP POST Request",
-                "step_variables": {
-                  "output_data": "{{vars.result}}"
-                }
+                "version": "3.1.1",
+                "name": "Generic HTTP",
+                "pickFromTenant": false,
+                "config": ""
               },
               "status": null,
-              "left": "191",
               "top": "120",
+              "left": "191",
               "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
+              "group": null,
               "uuid": "c3d5ba82-a4a7-4914-afc6-23ac09ed6e1a"
             },
             {
@@ -495,30 +723,1463 @@
                   "alerts"
                 ],
                 "inputVariables": [],
-                "step_variables": []
+                "step_variables": {
+                  "input": {
+                    "params": [],
+                    "records": "{{vars.input.records}}"
+                  }
+                },
+                "triggerOnSource": true,
+                "triggerOnReplicate": false,
+                "noRecordExecution": false,
+                "singleRecordExecution": true,
+                "__triggerLimit": true,
+                "executeButtonText": "Execute",
+                "showToasterMessage": {
+                  "visible": false,
+                  "messageVisible": true
+                },
+                "displayConditions": {
+                  "alerts": {
+                    "sort": [],
+                    "limit": 30,
+                    "logic": "AND",
+                    "filters": []
+                  }
+                }
               },
               "status": null,
-              "left": "20",
               "top": "20",
+              "left": "20",
               "stepType": "/api/3/workflow_step_types/f414d039-bb0d-4e59-9c39-a8f1e880b18a",
+              "group": null,
               "uuid": "f4930e98-1351-4369-8ed1-0f54d6da8d5d"
             }
           ],
           "routes": [
             {
               "@type": "WorkflowRoute",
-              "uuid": "8c739b8b-4daa-4ea1-af62-9989b559e8c4",
               "name": "Alerts -> HTTP POST Request",
+              "targetStep": "/api/3/workflow_steps/c3d5ba82-a4a7-4914-afc6-23ac09ed6e1a",
+              "sourceStep": "/api/3/workflow_steps/f4930e98-1351-4369-8ed1-0f54d6da8d5d",
               "label": null,
               "isExecuted": false,
-              "targetStep": "/api/3/workflow_steps/c3d5ba82-a4a7-4914-afc6-23ac09ed6e1a",
-              "sourceStep": "/api/3/workflow_steps/f4930e98-1351-4369-8ed1-0f54d6da8d5d"
+              "group": null,
+              "uuid": "6ddc3170-e1b6-5e42-a9fb-39950e6f1e77"
             }
           ],
-          "uuid": "1a1fad71-c800-4ebf-afe7-23f596444292"
+          "groups": [],
+          "priority": "/api/3/picklists/9e8d41e4-8ada-4a2c-bd02-07f62c6d0a00",
+          "playbookOrigin": null,
+          "isEditable": true,
+          "uuid": "1a1fad71-c800-4ebf-afe7-23f596444292",
+          "owners": [],
+          "isPrivate": false
+        },
+        {
+          "@type": "Workflow",
+          "name": "Enrich: Resolve IP Context for an Indicator",
+          "aliasName": null,
+          "tag": "#HTTP",
+          "recordTags": [],
+          "description": "Problem: an analyst is looking at an IP indicator and wants geo and network context without leaving FortiSOAR. Run this playbook on an indicator record: it calls the public ipwho.is lookup (no API key) through the Generic HTTP connector and records the resolved country in the record's country field plus the full context (city, network operator, ASN) as a comment, so concurrent enrichment playbooks cannot clobber it. Swap the lookup URL for your licensed intel API to turn the same flow into a production enrichment.",
+          "isActive": true,
+          "debug": false,
+          "singleRecordExecution": false,
+          "remoteExecutableFlag": 0,
+          "parameters": [],
+          "synchronous": false,
+          "lastModifyDate": 1797389683,
+          "collection": "/api/3/workflow_collections/580186fc-19ce-4829-811b-f1fbe07a95da",
+          "versions": [],
+          "triggerStep": "/api/3/workflow_steps/08342fde-0d09-5fdf-ad75-6391ab6ea30c",
+          "steps": [
+            {
+              "@type": "WorkflowStep",
+              "name": "Start",
+              "description": null,
+              "arguments": {
+                "title": "Enrich: Resolve IP Context",
+                "resources": [
+                  "indicators"
+                ],
+                "route": "c027533e-4461-5257-bc9f-03b6ff436fec",
+                "inputVariables": [],
+                "step_variables": {
+                  "input": {
+                    "params": [],
+                    "records": "{{vars.input.records}}"
+                  }
+                },
+                "triggerOnSource": true,
+                "triggerOnReplicate": false,
+                "noRecordExecution": false,
+                "singleRecordExecution": true,
+                "__triggerLimit": true,
+                "executeButtonText": "Execute",
+                "showToasterMessage": {
+                  "visible": false,
+                  "messageVisible": true
+                },
+                "displayConditions": {
+                  "indicators": {
+                    "sort": [],
+                    "limit": 30,
+                    "logic": "AND",
+                    "filters": []
+                  }
+                }
+              },
+              "status": null,
+              "top": "120",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/f414d039-bb0d-4e59-9c39-a8f1e880b18a",
+              "group": null,
+              "uuid": "08342fde-0d09-5fdf-ad75-6391ab6ea30c"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Enrich IP",
+              "description": null,
+              "arguments": {
+                "connector": "generic-http",
+                "operation": "http_get",
+                "params": {
+                  "rest_api": "https://ipwho.is/{{ vars.input.records[0].value }}",
+                  "timeout": 20
+                },
+                "ignore_errors": true,
+                "mock_result": "{\n  \"data\": {\n    \"status_code\": 200,\n    \"headers\": {},\n    \"body\": {\n      \"ip\": \"198.51.100.23\",\n      \"success\": true,\n      \"country\": \"Australia\",\n      \"city\": \"Sydney\",\n      \"region\": \"New South Wales\",\n      \"connection\": {\n        \"asn\": 13335,\n        \"isp\": \"Cloudflare\",\n        \"org\": \"Cloudflare\"\n      }\n    }\n  }\n}",
+                "version": "3.1.1",
+                "name": "Generic HTTP",
+                "operationTitle": "HTTP GET",
+                "step_variables": [],
+                "pickFromTenant": false,
+                "config": ""
+              },
+              "status": null,
+              "top": "250",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
+              "group": null,
+              "uuid": "51a62fa0-8486-5a47-82dd-ddd6f405bc3b"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Lookup OK",
+              "description": null,
+              "arguments": {
+                "conditions": [
+                  {
+                    "option": "resolved",
+                    "condition": "{{ (vars.steps.Enrich_IP.data is defined and vars.steps.Enrich_IP.data is not none and vars.steps.Enrich_IP.data.status_code == 200 and vars.steps.Enrich_IP.data.body.success) | bool }}",
+                    "step_iri": "/api/3/workflow_steps/b40d9e10-5be6-5f61-823d-72f345df119f",
+                    "step_name": "Format Context"
+                  },
+                  {
+                    "option": "Else",
+                    "default": true,
+                    "step_iri": "/api/3/workflow_steps/b28c6e5b-bd00-5579-9dea-fd5e042944ef",
+                    "step_name": "Mark Unresolved"
+                  }
+                ]
+              },
+              "status": null,
+              "top": "380",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/12254cf5-5db7-4b1a-8cb1-3af081924b28",
+              "group": null,
+              "uuid": "e6152a9b-cfcf-50e1-8c1b-2ddf5145d00e"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Format Context",
+              "description": null,
+              "arguments": {
+                "connector": "code-snippet",
+                "operation": "python_inline_code_editor",
+                "operationTitle": "Execute Python Code",
+                "version": "2.1.4",
+                "step_variables": [],
+                "params": {
+                  "python_function": "country = {{ vars.steps.Enrich_IP.data.body.country | tojson }}\ncity = {{ vars.steps.Enrich_IP.data.body.city | tojson }}\nregion = {{ vars.steps.Enrich_IP.data.body.region | tojson }}\nisp = {{ vars.steps.Enrich_IP.data.body.connection.isp | tojson }}\norg = {{ vars.steps.Enrich_IP.data.body.connection.org | tojson }}\nasn = 'AS{{ vars.steps.Enrich_IP.data.body.connection.asn }}'\nplace = ', '.join([x for x in [country, city, region] if x])\nnetwork = ', '.join([x for x in [isp, (asn if asn != 'AS' else '')] if x])\ncontext = ', '.join([x for x in [place, network] if x])\nprint({'context': context if context else 'no usable fields in the lookup response'})\n"
+                },
+                "config": "842fbb9a-85d9-40d0-9ea1-9f38c5f47b01"
+              },
+              "status": null,
+              "top": "510",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/1fdd14cc-d6b4-4335-a3af-ab49c8ed2fd8",
+              "group": null,
+              "uuid": "b40d9e10-5be6-5f61-823d-72f345df119f"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Write Context",
+              "description": null,
+              "arguments": {
+                "message": {
+                  "tags": [],
+                  "type": "/api/3/picklists/ff599189-3eeb-4c86-acb0-a7915e85ac3b",
+                  "thread": false,
+                  "content": "<p>Geo/network context (ipwho.is): {{ vars.steps.Format_Context.data.code_output.context }}</p>",
+                  "records": "{{ vars.input.records[0]['@id'] }}"
+                },
+                "resource": {
+                  "country": "{{ vars.steps.Enrich_IP.data.body.country | default('') }}"
+                },
+                "collectionType": "/api/3/indicators",
+                "collection": "{{ vars.input.records[0]['@id'] }}"
+              },
+              "status": null,
+              "top": "640",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/b593663d-7d13-40ce-a3a3-96dece928722",
+              "group": null,
+              "uuid": "54bf3f6a-e23b-572c-9a72-07a2e5a9e542"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Mark Unresolved",
+              "description": null,
+              "arguments": {
+                "summary": "NOT RESOLVED: the lookup for {{ vars.input.records[0].value }} returned no data (the value may not be a public IP); a note was posted on the indicator instead.",
+                "message": {
+                  "tags": [],
+                  "type": "/api/3/picklists/ff599189-3eeb-4c86-acb0-a7915e85ac3b",
+                  "thread": false,
+                  "content": "<p>GeoIP lookup returned no data for this value (ipwho.is sample enrichment); the value may not be a public IP.</p>",
+                  "records": "{{ vars.input.records[0]['@id'] }}"
+                }
+              },
+              "status": null,
+              "top": "510",
+              "left": "540",
+              "stepType": "/api/3/workflow_step_types/04d0cf46-b6a8-42c4-8683-60a7eaa69e8f",
+              "group": null,
+              "uuid": "b28c6e5b-bd00-5579-9dea-fd5e042944ef"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Summarise Enriched",
+              "description": null,
+              "arguments": {
+                "summary": "ENRICHED: {{ vars.input.records[0].value }} \u2014 {{ vars.steps.Format_Context.data.code_output.context }}. Country recorded on the indicator; the full context was posted as a comment."
+              },
+              "status": null,
+              "top": "770",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/04d0cf46-b6a8-42c4-8683-60a7eaa69e8f",
+              "group": null,
+              "uuid": "d8d1a120-1123-5164-a8eb-73e65d965271"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "End",
+              "description": null,
+              "arguments": {
+                "connector": "cyops_utilities",
+                "operation": "no_op",
+                "config": "",
+                "params": {},
+                "version": "3.7.3",
+                "name": "Utilities",
+                "operationTitle": "Utils: No Operation",
+                "step_variables": [],
+                "pickFromTenant": false
+              },
+              "status": null,
+              "top": "900",
+              "left": "540",
+              "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
+              "group": null,
+              "uuid": "b8518f21-661f-5707-a249-f43308edc35f"
+            }
+          ],
+          "routes": [
+            {
+              "@type": "WorkflowRoute",
+              "name": "Start -> Enrich IP",
+              "targetStep": "/api/3/workflow_steps/51a62fa0-8486-5a47-82dd-ddd6f405bc3b",
+              "sourceStep": "/api/3/workflow_steps/08342fde-0d09-5fdf-ad75-6391ab6ea30c",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "b68c5be7-7d9d-5ba5-bc79-679c5e7a2a14"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Enrich IP -> Lookup OK",
+              "targetStep": "/api/3/workflow_steps/e6152a9b-cfcf-50e1-8c1b-2ddf5145d00e",
+              "sourceStep": "/api/3/workflow_steps/51a62fa0-8486-5a47-82dd-ddd6f405bc3b",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "75b12370-d36a-53ef-b7ce-9044d9de3a04"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Lookup OK -> Format Context",
+              "targetStep": "/api/3/workflow_steps/b40d9e10-5be6-5f61-823d-72f345df119f",
+              "sourceStep": "/api/3/workflow_steps/e6152a9b-cfcf-50e1-8c1b-2ddf5145d00e",
+              "label": "resolved",
+              "isExecuted": false,
+              "group": null,
+              "uuid": "5e2bc458-2a4b-5f25-aa2a-e65bf9f827d5"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Lookup OK -> Mark Unresolved",
+              "targetStep": "/api/3/workflow_steps/b28c6e5b-bd00-5579-9dea-fd5e042944ef",
+              "sourceStep": "/api/3/workflow_steps/e6152a9b-cfcf-50e1-8c1b-2ddf5145d00e",
+              "label": "Else",
+              "isExecuted": false,
+              "group": null,
+              "uuid": "ad906671-4781-5624-b350-817811f1bcd4"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Format Context -> Write Context",
+              "targetStep": "/api/3/workflow_steps/54bf3f6a-e23b-572c-9a72-07a2e5a9e542",
+              "sourceStep": "/api/3/workflow_steps/b40d9e10-5be6-5f61-823d-72f345df119f",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "4a8b7b54-19c0-5e64-b901-8da612709f4a"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Write Context -> Summarise Enriched",
+              "targetStep": "/api/3/workflow_steps/d8d1a120-1123-5164-a8eb-73e65d965271",
+              "sourceStep": "/api/3/workflow_steps/54bf3f6a-e23b-572c-9a72-07a2e5a9e542",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "671d03c3-ef42-577d-8faa-40624c39a428"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Mark Unresolved -> End",
+              "targetStep": "/api/3/workflow_steps/b8518f21-661f-5707-a249-f43308edc35f",
+              "sourceStep": "/api/3/workflow_steps/b28c6e5b-bd00-5579-9dea-fd5e042944ef",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "25249eba-3bb3-55e7-826c-fcddb977f1d9"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Summarise Enriched -> End",
+              "targetStep": "/api/3/workflow_steps/b8518f21-661f-5707-a249-f43308edc35f",
+              "sourceStep": "/api/3/workflow_steps/d8d1a120-1123-5164-a8eb-73e65d965271",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "6cd18433-e0f6-502e-a9cf-6a542168ef25"
+            }
+          ],
+          "groups": [],
+          "priority": "/api/3/picklists/9e8d41e4-8ada-4a2c-bd02-07f62c6d0a00",
+          "playbookOrigin": null,
+          "isEditable": true,
+          "uuid": "7477cd9f-cc65-5422-b22e-cdb9d6224eba",
+          "owners": [],
+          "isPrivate": false
+        },
+        {
+          "@type": "Workflow",
+          "name": "Notify: Deliver a Case Summary to a Webhook",
+          "aliasName": null,
+          "tag": "#HTTP",
+          "recordTags": [],
+          "description": "Problem: a SOC needs to push a short case or alert summary into a chat channel, ticketing webhook or any HTTP receiver that accepts JSON POSTs. This playbook validates and shapes the payload, delivers it with the Generic HTTP connector's POST operation, and reports the HTTP status it got back. Point it at a Slack or Teams incoming webhook, a ticketing bridge, or any JSON endpoint; with no webhook URL it delivers to a public echo endpoint (postman-echo.com) so the sample runs on any box.",
+          "isActive": true,
+          "debug": false,
+          "singleRecordExecution": false,
+          "remoteExecutableFlag": 0,
+          "parameters": [],
+          "synchronous": false,
+          "lastModifyDate": 1797389683,
+          "collection": "/api/3/workflow_collections/580186fc-19ce-4829-811b-f1fbe07a95da",
+          "versions": [],
+          "triggerStep": "/api/3/workflow_steps/17379f4c-2c58-5f27-90b4-3a478663881c",
+          "steps": [
+            {
+              "@type": "WorkflowStep",
+              "name": "Start",
+              "description": null,
+              "arguments": {
+                "inputVariables": [
+                  {
+                    "name": "webhook_url",
+                    "label": "Webhook URL (absolute https://...; empty = a public echo endpoint for a demo delivery)",
+                    "formType": "text",
+                    "dataType": "text",
+                    "type": "string"
+                  },
+                  {
+                    "name": "title",
+                    "label": "Short title (optional)",
+                    "formType": "text",
+                    "dataType": "text",
+                    "type": "string"
+                  },
+                  {
+                    "name": "summary",
+                    "label": "Summary to deliver",
+                    "formType": "textarea",
+                    "dataType": "text",
+                    "type": "string"
+                  },
+                  {
+                    "name": "severity",
+                    "label": "Severity label (optional)",
+                    "formType": "text",
+                    "dataType": "text",
+                    "type": "string"
+                  }
+                ],
+                "title": "Notify: Deliver a Case Summary to a Webhook",
+                "resources": [
+                  "alerts"
+                ],
+                "route": "32fa7aaa-4739-5505-9e2b-8ad472005cba",
+                "step_variables": {
+                  "input": {
+                    "params": {
+                      "webhook_url": "{{vars.request.data[\"webhook_url\"]}}",
+                      "title": "{{vars.request.data[\"title\"]}}",
+                      "summary": "{{vars.request.data[\"summary\"]}}",
+                      "severity": "{{vars.request.data[\"severity\"]}}"
+                    },
+                    "records": "{{vars.input.records}}"
+                  }
+                },
+                "triggerOnSource": true,
+                "triggerOnReplicate": false,
+                "noRecordExecution": true,
+                "singleRecordExecution": false,
+                "__triggerLimit": true,
+                "executeButtonText": "Execute",
+                "showToasterMessage": {
+                  "visible": false,
+                  "messageVisible": true
+                },
+                "displayConditions": {
+                  "alerts": {
+                    "sort": [],
+                    "limit": 30,
+                    "logic": "AND",
+                    "filters": []
+                  }
+                }
+              },
+              "status": null,
+              "top": "120",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/f414d039-bb0d-4e59-9c39-a8f1e880b18a",
+              "group": null,
+              "uuid": "17379f4c-2c58-5f27-90b4-3a478663881c"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Build Payload",
+              "description": null,
+              "arguments": {
+                "connector": "code-snippet",
+                "operation": "python_inline_code_editor",
+                "operationTitle": "Execute Python Code",
+                "version": "2.1.4",
+                "step_variables": [],
+                "params": {
+                  "python_function": "url = '{{ vars.input.params.webhook_url | default(\"\", true) | string | trim }}' or 'https://postman-echo.com/post'\ntitle = '{{ vars.input.params.title | default(\"\", true) | string | trim }}'\nsummary = '{{ vars.input.params.summary | default(\"\", true) | string | trim }}'\nseverity = '{{ vars.input.params.severity | default(\"\", true) | string | trim }}'\nif not summary:\n    print({'ok': False, 'problem': 'summary is empty', 'payload': None, 'url': url})\nelif not url.startswith('http'):\n    print({'ok': False, 'problem': 'webhook_url must be an absolute http(s) URL', 'payload': None, 'url': url})\nelse:\n    text = (('[' + severity + '] ') if severity else '') + ((title + ': ') if title else '') + summary\n    payload = {'text': text, 'title': title, 'summary': summary, 'severity': severity or 'Unspecified', 'source': 'FortiSOAR (Generic HTTP sample playbook)'}\n    print({'ok': True, 'problem': None, 'url': url, 'payload': payload})\n"
+                },
+                "config": "842fbb9a-85d9-40d0-9ea1-9f38c5f47b01"
+              },
+              "status": null,
+              "top": "250",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/1fdd14cc-d6b4-4335-a3af-ab49c8ed2fd8",
+              "group": null,
+              "uuid": "52d41ca5-58b2-58d0-9041-ef923834b35f"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Payload Ready",
+              "description": null,
+              "arguments": {
+                "conditions": [
+                  {
+                    "option": "payload ready",
+                    "condition": "{{ (vars.steps.Build_Payload.data is defined and vars.steps.Build_Payload.data is not none and vars.steps.Build_Payload.data.code_output.ok) | bool }}",
+                    "step_iri": "/api/3/workflow_steps/b0e34ed4-4d8b-564e-90d0-3e32437aa6cd",
+                    "step_name": "Deliver"
+                  },
+                  {
+                    "option": "Else",
+                    "default": true,
+                    "step_iri": "/api/3/workflow_steps/d7af9b05-5dd8-5527-bc06-f5f3d8bfd686",
+                    "step_name": "Summarise Bad Input"
+                  }
+                ]
+              },
+              "status": null,
+              "top": "380",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/12254cf5-5db7-4b1a-8cb1-3af081924b28",
+              "group": null,
+              "uuid": "b72df1d6-2be8-5daf-ab1b-056433ec535b"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Deliver",
+              "description": null,
+              "arguments": {
+                "connector": "generic-http",
+                "operation": "http_post",
+                "params": {
+                  "rest_api": "{{ vars.steps.Build_Payload.data.code_output.url }}",
+                  "body_type": "json",
+                  "data": "{{ vars.steps.Build_Payload.data.code_output.payload }}"
+                },
+                "ignore_errors": true,
+                "mock_result": "{\n  \"data\": {\n    \"status_code\": 200,\n    \"headers\": {},\n    \"body\": {\n      \"delivered\": true\n    }\n  }\n}",
+                "version": "3.1.1",
+                "name": "Generic HTTP",
+                "operationTitle": "HTTP POST",
+                "step_variables": [],
+                "pickFromTenant": false,
+                "config": ""
+              },
+              "status": null,
+              "top": "510",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
+              "group": null,
+              "uuid": "b0e34ed4-4d8b-564e-90d0-3e32437aa6cd"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Delivered",
+              "description": null,
+              "arguments": {
+                "conditions": [
+                  {
+                    "option": "delivered",
+                    "condition": "{{ (vars.steps.Deliver.data is defined and vars.steps.Deliver.data is not none and vars.steps.Deliver.data.status_code >= 200 and vars.steps.Deliver.data.status_code < 300) | bool }}",
+                    "step_iri": "/api/3/workflow_steps/c26a6511-2f01-559c-9666-ea0348efbfdc",
+                    "step_name": "Summarise Delivered"
+                  },
+                  {
+                    "option": "Else",
+                    "default": true,
+                    "step_iri": "/api/3/workflow_steps/18039148-15e5-5b50-a60c-d40c63527a92",
+                    "step_name": "Summarise Delivery Failed"
+                  }
+                ]
+              },
+              "status": null,
+              "top": "640",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/12254cf5-5db7-4b1a-8cb1-3af081924b28",
+              "group": null,
+              "uuid": "8672eb8d-163e-56ba-b52a-82f62ea1f0e0"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Summarise Delivered",
+              "description": null,
+              "arguments": {
+                "summary": "DELIVERED: the summary was POSTed to {{ vars.steps.Build_Payload.data.code_output.url }} and the endpoint answered HTTP {{ vars.steps.Deliver.data.status_code }}. Payload: {{ vars.steps.Build_Payload.data.code_output.payload.text }}"
+              },
+              "status": null,
+              "top": "770",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/04d0cf46-b6a8-42c4-8683-60a7eaa69e8f",
+              "group": null,
+              "uuid": "c26a6511-2f01-559c-9666-ea0348efbfdc"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Summarise Delivery Failed",
+              "description": null,
+              "arguments": {
+                "summary": "DELIVERY FAILED: {{ vars.steps.Build_Payload.data.code_output.url }} answered HTTP {{ vars.steps.Deliver.data.status_code if vars.steps.Deliver.data is defined and vars.steps.Deliver.data is not none else 'no response' }}. The payload was not accepted; check the URL and the receiver's requirements."
+              },
+              "status": null,
+              "top": "770",
+              "left": "540",
+              "stepType": "/api/3/workflow_step_types/04d0cf46-b6a8-42c4-8683-60a7eaa69e8f",
+              "group": null,
+              "uuid": "18039148-15e5-5b50-a60c-d40c63527a92"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Summarise Bad Input",
+              "description": null,
+              "arguments": {
+                "summary": "BAD INPUT: {% if vars.steps.Build_Payload.data is defined %}{{ vars.steps.Build_Payload.data.code_output.problem }}{% else %}the payload step could not run{% endif %}. Give an absolute webhook URL and a non-empty summary."
+              },
+              "status": null,
+              "top": "510",
+              "left": "540",
+              "stepType": "/api/3/workflow_step_types/04d0cf46-b6a8-42c4-8683-60a7eaa69e8f",
+              "group": null,
+              "uuid": "d7af9b05-5dd8-5527-bc06-f5f3d8bfd686"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "End",
+              "description": null,
+              "arguments": {
+                "connector": "cyops_utilities",
+                "operation": "no_op",
+                "config": "",
+                "params": {},
+                "version": "3.7.3",
+                "name": "Utilities",
+                "operationTitle": "Utils: No Operation",
+                "step_variables": [],
+                "pickFromTenant": false
+              },
+              "status": null,
+              "top": "900",
+              "left": "540",
+              "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
+              "group": null,
+              "uuid": "aa9e6f90-93f3-5f6e-b206-5654fd5717eb"
+            }
+          ],
+          "routes": [
+            {
+              "@type": "WorkflowRoute",
+              "name": "Start -> Build Payload",
+              "targetStep": "/api/3/workflow_steps/52d41ca5-58b2-58d0-9041-ef923834b35f",
+              "sourceStep": "/api/3/workflow_steps/17379f4c-2c58-5f27-90b4-3a478663881c",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "4af85b02-94ea-5e51-a89d-4f045cf4ffa4"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Build Payload -> Payload Ready",
+              "targetStep": "/api/3/workflow_steps/b72df1d6-2be8-5daf-ab1b-056433ec535b",
+              "sourceStep": "/api/3/workflow_steps/52d41ca5-58b2-58d0-9041-ef923834b35f",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "be2c5910-35bb-5b56-86d4-952ba2484fa1"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Payload Ready -> Deliver",
+              "targetStep": "/api/3/workflow_steps/b0e34ed4-4d8b-564e-90d0-3e32437aa6cd",
+              "sourceStep": "/api/3/workflow_steps/b72df1d6-2be8-5daf-ab1b-056433ec535b",
+              "label": "payload ready",
+              "isExecuted": false,
+              "group": null,
+              "uuid": "4cdd3db3-4895-5900-b377-6ec9ae35fb6a"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Payload Ready -> Summarise Bad Input",
+              "targetStep": "/api/3/workflow_steps/d7af9b05-5dd8-5527-bc06-f5f3d8bfd686",
+              "sourceStep": "/api/3/workflow_steps/b72df1d6-2be8-5daf-ab1b-056433ec535b",
+              "label": "Else",
+              "isExecuted": false,
+              "group": null,
+              "uuid": "1cf911ee-f50c-5fa0-bb71-9453d39f2cb8"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Deliver -> Delivered",
+              "targetStep": "/api/3/workflow_steps/8672eb8d-163e-56ba-b52a-82f62ea1f0e0",
+              "sourceStep": "/api/3/workflow_steps/b0e34ed4-4d8b-564e-90d0-3e32437aa6cd",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "58130da3-b25e-5676-a1ff-8cf0303a5ede"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Delivered -> Summarise Delivered",
+              "targetStep": "/api/3/workflow_steps/c26a6511-2f01-559c-9666-ea0348efbfdc",
+              "sourceStep": "/api/3/workflow_steps/8672eb8d-163e-56ba-b52a-82f62ea1f0e0",
+              "label": "delivered",
+              "isExecuted": false,
+              "group": null,
+              "uuid": "95da5374-de25-5a8a-a338-33788eecb3b7"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Delivered -> Summarise Delivery Failed",
+              "targetStep": "/api/3/workflow_steps/18039148-15e5-5b50-a60c-d40c63527a92",
+              "sourceStep": "/api/3/workflow_steps/8672eb8d-163e-56ba-b52a-82f62ea1f0e0",
+              "label": "Else",
+              "isExecuted": false,
+              "group": null,
+              "uuid": "c84eeb10-e135-5a8e-a4a4-a5a6cf701837"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Summarise Delivered -> End",
+              "targetStep": "/api/3/workflow_steps/aa9e6f90-93f3-5f6e-b206-5654fd5717eb",
+              "sourceStep": "/api/3/workflow_steps/c26a6511-2f01-559c-9666-ea0348efbfdc",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "ae7bc9e4-7e17-515e-ab10-39be551345a4"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Summarise Delivery Failed -> End",
+              "targetStep": "/api/3/workflow_steps/aa9e6f90-93f3-5f6e-b206-5654fd5717eb",
+              "sourceStep": "/api/3/workflow_steps/18039148-15e5-5b50-a60c-d40c63527a92",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "41801dcd-c3f9-5b86-b9c5-774b74ba6599"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Summarise Bad Input -> End",
+              "targetStep": "/api/3/workflow_steps/aa9e6f90-93f3-5f6e-b206-5654fd5717eb",
+              "sourceStep": "/api/3/workflow_steps/d7af9b05-5dd8-5527-bc06-f5f3d8bfd686",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "45e308db-4757-56e7-b887-161df8eab686"
+            }
+          ],
+          "groups": [],
+          "priority": "/api/3/picklists/9e8d41e4-8ada-4a2c-bd02-07f62c6d0a00",
+          "playbookOrigin": null,
+          "isEditable": true,
+          "uuid": "a2bb3809-8b78-5f11-a9dd-d44690766a4c",
+          "owners": [],
+          "isPrivate": false
+        },
+        {
+          "@type": "Workflow",
+          "name": "Ingest: Pull a Threat Feed into Indicators",
+          "aliasName": null,
+          "tag": "#HTTP",
+          "recordTags": [],
+          "description": "Problem: a SOC wants the latest C2 addresses from a public JSON blocklist as FortiSOAR indicators without another connector. This playbook fetches the feed with the Generic HTTP connector, bounds and de-duplicates it, skips values the platform already holds, and creates the rest as IP indicators tagged with the malware family. The default feed is the abuse.ch Feodo Tracker C2 blocklist; any JSON array of objects with an ip_address field works.",
+          "isActive": true,
+          "debug": false,
+          "singleRecordExecution": false,
+          "remoteExecutableFlag": 0,
+          "parameters": [],
+          "synchronous": false,
+          "lastModifyDate": 1797389683,
+          "collection": "/api/3/workflow_collections/580186fc-19ce-4829-811b-f1fbe07a95da",
+          "versions": [],
+          "triggerStep": "/api/3/workflow_steps/ab8ce882-554c-52f6-ad01-09e0d50d60cd",
+          "steps": [
+            {
+              "@type": "WorkflowStep",
+              "name": "Start",
+              "description": null,
+              "arguments": {
+                "inputVariables": [
+                  {
+                    "name": "feed_url",
+                    "label": "Feed URL (empty = the abuse.ch Feodo C2 JSON feed)",
+                    "formType": "text",
+                    "dataType": "text",
+                    "type": "string"
+                  },
+                  {
+                    "name": "max_items",
+                    "label": "How many new indicators to create at most (default 5)",
+                    "formType": "integer",
+                    "dataType": "integer",
+                    "type": "integer"
+                  }
+                ],
+                "title": "Ingest: Pull a Threat Feed into Indicators",
+                "resources": [
+                  "alerts"
+                ],
+                "route": "4c970a04-6d32-571e-b73a-5d56e5ebe2ef",
+                "step_variables": {
+                  "input": {
+                    "params": {
+                      "feed_url": "{{vars.request.data[\"feed_url\"]}}",
+                      "max_items": "{{vars.request.data[\"max_items\"]}}"
+                    },
+                    "records": "{{vars.input.records}}"
+                  }
+                },
+                "triggerOnSource": true,
+                "triggerOnReplicate": false,
+                "noRecordExecution": true,
+                "singleRecordExecution": false,
+                "__triggerLimit": true,
+                "executeButtonText": "Execute",
+                "showToasterMessage": {
+                  "visible": false,
+                  "messageVisible": true
+                },
+                "displayConditions": {
+                  "alerts": {
+                    "sort": [],
+                    "limit": 30,
+                    "logic": "AND",
+                    "filters": []
+                  }
+                }
+              },
+              "status": null,
+              "top": "120",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/f414d039-bb0d-4e59-9c39-a8f1e880b18a",
+              "group": null,
+              "uuid": "ab8ce882-554c-52f6-ad01-09e0d50d60cd"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Fetch Feed",
+              "description": null,
+              "arguments": {
+                "connector": "generic-http",
+                "operation": "http_get",
+                "params": {
+                  "rest_api": "{{ vars.input.params.feed_url | default('https://feodotracker.abuse.ch/downloads/ipblocklist.json', true) }}",
+                  "timeout": 30
+                },
+                "ignore_errors": true,
+                "mock_result": "{\n  \"data\": {\n    \"status_code\": 200,\n    \"headers\": {},\n    \"body\": [\n      {\n        \"ip_address\": \"198.51.100.23\",\n        \"malware\": \"DocFamily\",\n        \"country\": \"US\"\n      },\n      {\n        \"ip_address\": \"198.51.100.24\",\n        \"malware\": \"DocFamily\",\n        \"country\": \"US\"\n      }\n    ]\n  }\n}",
+                "version": "3.1.1",
+                "name": "Generic HTTP",
+                "operationTitle": "HTTP GET",
+                "step_variables": [],
+                "pickFromTenant": false,
+                "config": ""
+              },
+              "status": null,
+              "top": "250",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
+              "group": null,
+              "uuid": "5b405b6c-12cc-5d98-b9ed-6942849c032a"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Feed OK",
+              "description": null,
+              "arguments": {
+                "conditions": [
+                  {
+                    "option": "feed read",
+                    "condition": "{{ (vars.steps.Fetch_Feed.data is defined and vars.steps.Fetch_Feed.data is not none and vars.steps.Fetch_Feed.data.status_code == 200) | bool }}",
+                    "step_iri": "/api/3/workflow_steps/ca74e54b-a96d-569b-929f-9d4bac276c2a",
+                    "step_name": "Parse Feed"
+                  },
+                  {
+                    "option": "Else",
+                    "default": true,
+                    "step_iri": "/api/3/workflow_steps/11e77c36-9bbb-5737-8780-7894a015a9ff",
+                    "step_name": "Summarise Feed Problem"
+                  }
+                ]
+              },
+              "status": null,
+              "top": "380",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/12254cf5-5db7-4b1a-8cb1-3af081924b28",
+              "group": null,
+              "uuid": "ccf8a6f8-ab88-50ba-bfea-c19afb074005"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Parse Feed",
+              "description": null,
+              "arguments": {
+                "connector": "code-snippet",
+                "operation": "python_inline_code_editor",
+                "operationTitle": "Execute Python Code",
+                "version": "2.1.4",
+                "step_variables": [],
+                "params": {
+                  "python_function": "values = {{ vars.steps.Fetch_Feed.data.body | map(attribute='ip_address', default='') | map('default', '', true) | list | tojson }}\nmalwares = {{ vars.steps.Fetch_Feed.data.body | map(attribute='malware', default='') | map('default', '', true) | list | tojson }}\ncountries = {{ vars.steps.Fetch_Feed.data.body | map(attribute='country', default='') | map('default', '', true) | list | tojson }}\nmax_items = {{ (vars.input.params.max_items | default(0, true)) | int }} or 5\nfetched = len(values)\nrows = []\nseen = {}\nidx = 0\nfor value in values:\n    malware = (malwares[idx] if idx < len(malwares) else '') or ''\n    country = (countries[idx] if idx < len(countries) else '') or ''\n    idx = idx + 1\n    if len(rows) >= max_items:\n        break\n    if not value or value in seen:\n        continue\n    seen[value] = True\n    rows.append({'value': value, 'malware': malware, 'country': country})\nprint({'fetched': fetched, 'rows': rows, 'values': [r['value'] for r in rows]})\n"
+                },
+                "config": "842fbb9a-85d9-40d0-9ea1-9f38c5f47b01"
+              },
+              "status": null,
+              "top": "510",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/1fdd14cc-d6b4-4335-a3af-ab49c8ed2fd8",
+              "group": null,
+              "uuid": "ca74e54b-a96d-569b-929f-9d4bac276c2a"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Find Existing",
+              "description": null,
+              "arguments": {
+                "module": "indicators?$limit=100",
+                "query": {
+                  "sort": [],
+                  "limit": 100,
+                  "logic": "AND",
+                  "filters": [
+                    {
+                      "type": "primitive",
+                      "field": "value",
+                      "value": "{{ vars.steps.Parse_Feed.data.code_output['values'] }}",
+                      "operator": "in",
+                      "_operator": "in"
+                    }
+                  ],
+                  "__selectFields": [
+                    "value"
+                  ]
+                },
+                "checkboxFields": true
+              },
+              "status": null,
+              "top": "640",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/b593663d-7d13-40ce-a3a3-96dece928770",
+              "group": null,
+              "uuid": "7b8751e8-2e91-57cc-b023-87590927cb44"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Filter New",
+              "description": null,
+              "arguments": {
+                "connector": "code-snippet",
+                "operation": "python_inline_code_editor",
+                "operationTitle": "Execute Python Code",
+                "version": "2.1.4",
+                "step_variables": [],
+                "params": {
+                  "python_function": "existing = {{ vars.steps.Find_Existing | map(attribute='value') | list | tojson }}\nrows = {{ vars.steps.Parse_Feed.data.code_output.rows | tojson }}\nnew_rows = [r for r in rows if r['value'] not in existing]\nprint({'new_rows': new_rows, 'skipped_existing': len(rows) - len(new_rows)})\n"
+                },
+                "config": "842fbb9a-85d9-40d0-9ea1-9f38c5f47b01"
+              },
+              "status": null,
+              "top": "770",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/1fdd14cc-d6b4-4335-a3af-ab49c8ed2fd8",
+              "group": null,
+              "uuid": "7f0d811c-0979-5383-845b-2e57ee3710c2"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Create Indicators",
+              "description": null,
+              "arguments": {
+                "resource": {
+                  "value": "{{ vars.item.value }}",
+                  "typeofindicator": "{{ 'IndicatorType' | picklist('IP Address') }}",
+                  "description": "Threat feed record (Generic HTTP sample playbook): {{ vars.item.malware }} observed in {{ vars.item.country }}.",
+                  "sourceID": "generic-http-sample"
+                },
+                "collection": "/api/3/indicators",
+                "for_each": {
+                  "item": "{{ vars.steps.Filter_New.data.code_output.new_rows }}",
+                  "parallel": false,
+                  "condition": ""
+                }
+              },
+              "status": null,
+              "top": "900",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/2597053c-e718-44b4-8394-4d40fe26d357",
+              "group": null,
+              "uuid": "d2328546-85a1-5fb6-8db9-ce2995c4ca0b"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Summarise Ingest",
+              "description": null,
+              "arguments": {
+                "summary": "INGESTED: {{ vars.steps.Parse_Feed.data.code_output.fetched }} row(s) read from the feed, {{ vars.steps.Filter_New.data.code_output.new_rows | length }} new indicator(s) created, {{ vars.steps.Filter_New.data.code_output.skipped_existing }} already present (skipped)."
+              },
+              "status": null,
+              "top": "1030",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/04d0cf46-b6a8-42c4-8683-60a7eaa69e8f",
+              "group": null,
+              "uuid": "dab1e346-caa4-5b78-a487-81d0c398df4e"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Summarise Feed Problem",
+              "description": null,
+              "arguments": {
+                "summary": "FEED PROBLEM: {{ vars.input.params.feed_url }} answered HTTP {{ vars.steps.Fetch_Feed.data.status_code if vars.steps.Fetch_Feed.data is defined and vars.steps.Fetch_Feed.data is not none else 'no response' }}; nothing was ingested. The feed must be a JSON array of objects with an ip_address field."
+              },
+              "status": null,
+              "top": "510",
+              "left": "540",
+              "stepType": "/api/3/workflow_step_types/04d0cf46-b6a8-42c4-8683-60a7eaa69e8f",
+              "group": null,
+              "uuid": "11e77c36-9bbb-5737-8780-7894a015a9ff"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "End",
+              "description": null,
+              "arguments": {
+                "connector": "cyops_utilities",
+                "operation": "no_op",
+                "config": "",
+                "params": {},
+                "version": "3.7.3",
+                "name": "Utilities",
+                "operationTitle": "Utils: No Operation",
+                "step_variables": [],
+                "pickFromTenant": false
+              },
+              "status": null,
+              "top": "1160",
+              "left": "540",
+              "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
+              "group": null,
+              "uuid": "0e07dd16-f664-52ee-932d-050bf0a3f98f"
+            }
+          ],
+          "routes": [
+            {
+              "@type": "WorkflowRoute",
+              "name": "Start -> Fetch Feed",
+              "targetStep": "/api/3/workflow_steps/5b405b6c-12cc-5d98-b9ed-6942849c032a",
+              "sourceStep": "/api/3/workflow_steps/ab8ce882-554c-52f6-ad01-09e0d50d60cd",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "b907320a-5a96-5907-9562-2e8ac9c227d0"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Fetch Feed -> Feed OK",
+              "targetStep": "/api/3/workflow_steps/ccf8a6f8-ab88-50ba-bfea-c19afb074005",
+              "sourceStep": "/api/3/workflow_steps/5b405b6c-12cc-5d98-b9ed-6942849c032a",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "6139fb85-569d-5c12-9fc3-b66371d5ed1b"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Feed OK -> Parse Feed",
+              "targetStep": "/api/3/workflow_steps/ca74e54b-a96d-569b-929f-9d4bac276c2a",
+              "sourceStep": "/api/3/workflow_steps/ccf8a6f8-ab88-50ba-bfea-c19afb074005",
+              "label": "feed read",
+              "isExecuted": false,
+              "group": null,
+              "uuid": "aeabcf90-7b81-582e-830a-7bd84226beab"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Feed OK -> Summarise Feed Problem",
+              "targetStep": "/api/3/workflow_steps/11e77c36-9bbb-5737-8780-7894a015a9ff",
+              "sourceStep": "/api/3/workflow_steps/ccf8a6f8-ab88-50ba-bfea-c19afb074005",
+              "label": "Else",
+              "isExecuted": false,
+              "group": null,
+              "uuid": "9a864f8c-48cc-5510-b913-d306fb604c5a"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Parse Feed -> Find Existing",
+              "targetStep": "/api/3/workflow_steps/7b8751e8-2e91-57cc-b023-87590927cb44",
+              "sourceStep": "/api/3/workflow_steps/ca74e54b-a96d-569b-929f-9d4bac276c2a",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "edc43c07-dedc-567d-b02e-90f50cebbe62"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Find Existing -> Filter New",
+              "targetStep": "/api/3/workflow_steps/7f0d811c-0979-5383-845b-2e57ee3710c2",
+              "sourceStep": "/api/3/workflow_steps/7b8751e8-2e91-57cc-b023-87590927cb44",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "2c37e3b4-c5fd-5234-b0fc-d9dd8c2bb060"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Filter New -> Create Indicators",
+              "targetStep": "/api/3/workflow_steps/d2328546-85a1-5fb6-8db9-ce2995c4ca0b",
+              "sourceStep": "/api/3/workflow_steps/7f0d811c-0979-5383-845b-2e57ee3710c2",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "d06f32e3-dc94-518e-b04a-13dd8b903418"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Create Indicators -> Summarise Ingest",
+              "targetStep": "/api/3/workflow_steps/dab1e346-caa4-5b78-a487-81d0c398df4e",
+              "sourceStep": "/api/3/workflow_steps/d2328546-85a1-5fb6-8db9-ce2995c4ca0b",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "b2dff7a3-ef1d-5f97-984e-ff0fe606bc50"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Summarise Ingest -> End",
+              "targetStep": "/api/3/workflow_steps/0e07dd16-f664-52ee-932d-050bf0a3f98f",
+              "sourceStep": "/api/3/workflow_steps/dab1e346-caa4-5b78-a487-81d0c398df4e",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "5d846416-b30b-5fb9-b787-2076d0dc2e8b"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Summarise Feed Problem -> End",
+              "targetStep": "/api/3/workflow_steps/0e07dd16-f664-52ee-932d-050bf0a3f98f",
+              "sourceStep": "/api/3/workflow_steps/11e77c36-9bbb-5737-8780-7894a015a9ff",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "f9f4a39c-93d5-50d5-8a5f-89462bec279b"
+            }
+          ],
+          "groups": [],
+          "priority": "/api/3/picklists/9e8d41e4-8ada-4a2c-bd02-07f62c6d0a00",
+          "playbookOrigin": null,
+          "isEditable": true,
+          "uuid": "6818831e-e8e3-5f0e-90db-705f56a13305",
+          "owners": [],
+          "isPrivate": false
+        },
+        {
+          "@type": "Workflow",
+          "name": "Digest: Walk a Paginated API and Summarise It",
+          "aliasName": null,
+          "tag": "#HTTP",
+          "recordTags": [],
+          "description": "Problem: a SOC tracks work that lives behind a paginated REST API (issues, cases, queues) and wants a one-glance digest instead of clicking through pages. This playbook walks the API with the Generic HTTP connector's paginator (page-parameter mode), then summarises what came back: total rows, open versus closed, and the newest titles. The default is a public GitHub issue list; any API that takes a page query parameter and returns a JSON array of objects works.",
+          "isActive": true,
+          "debug": false,
+          "singleRecordExecution": false,
+          "remoteExecutableFlag": 0,
+          "parameters": [],
+          "synchronous": false,
+          "lastModifyDate": 1797389683,
+          "collection": "/api/3/workflow_collections/580186fc-19ce-4829-811b-f1fbe07a95da",
+          "versions": [],
+          "triggerStep": "/api/3/workflow_steps/c29ea8e4-adc1-5bdb-b62c-47bae21e7856",
+          "steps": [
+            {
+              "@type": "WorkflowStep",
+              "name": "Start",
+              "description": null,
+              "arguments": {
+                "inputVariables": [
+                  {
+                    "name": "list_url",
+                    "label": "First-page URL (empty = a public GitHub issue list)",
+                    "formType": "text",
+                    "dataType": "text",
+                    "type": "string"
+                  },
+                  {
+                    "name": "per_page",
+                    "label": "Rows per page (default 10)",
+                    "formType": "integer",
+                    "dataType": "integer",
+                    "type": "integer"
+                  },
+                  {
+                    "name": "max_pages",
+                    "label": "Stop after this many pages (default 2)",
+                    "formType": "integer",
+                    "dataType": "integer",
+                    "type": "integer"
+                  }
+                ],
+                "title": "Digest: Walk a Paginated API and Summarise It",
+                "resources": [
+                  "alerts"
+                ],
+                "route": "c4bfdabb-9189-5a6f-ae9f-3d5daa3b6792",
+                "step_variables": {
+                  "input": {
+                    "params": {
+                      "list_url": "{{vars.request.data[\"list_url\"]}}",
+                      "per_page": "{{vars.request.data[\"per_page\"]}}",
+                      "max_pages": "{{vars.request.data[\"max_pages\"]}}"
+                    },
+                    "records": "{{vars.input.records}}"
+                  }
+                },
+                "triggerOnSource": true,
+                "triggerOnReplicate": false,
+                "noRecordExecution": true,
+                "singleRecordExecution": false,
+                "__triggerLimit": true,
+                "executeButtonText": "Execute",
+                "showToasterMessage": {
+                  "visible": false,
+                  "messageVisible": true
+                },
+                "displayConditions": {
+                  "alerts": {
+                    "sort": [],
+                    "limit": 30,
+                    "logic": "AND",
+                    "filters": []
+                  }
+                }
+              },
+              "status": null,
+              "top": "120",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/f414d039-bb0d-4e59-9c39-a8f1e880b18a",
+              "group": null,
+              "uuid": "c29ea8e4-adc1-5bdb-b62c-47bae21e7856"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Set Paging",
+              "description": null,
+              "arguments": {
+                "per_page": "{{ (vars.input.params.per_page | default(0, true) | int) or 10 }}",
+                "max_pages": "{{ (vars.input.params.max_pages | default(0, true) | int) or 2 }}"
+              },
+              "status": null,
+              "top": "250",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/04d0cf46-b6a8-42c4-8683-60a7eaa69e8f",
+              "group": null,
+              "uuid": "ea16d9e6-92c9-5cea-90b8-97ceb786858f"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Fetch Pages",
+              "description": null,
+              "arguments": {
+                "connector": "generic-http",
+                "operation": "http_paginate",
+                "params": {
+                  "rest_api": "{{ vars.input.params.list_url | default('https://api.github.com/repos/ftnt-dspille/soarshelf/issues', true) }}",
+                  "method": "GET",
+                  "pagination_mode": "page_param",
+                  "page_param_name": "page",
+                  "start_page": 1,
+                  "max_pages": "{{ vars.max_pages }}",
+                  "parameter": "{{ {'per_page': vars.per_page} }}"
+                },
+                "ignore_errors": true,
+                "mock_result": "{\n  \"data\": {\n    \"items\": [\n      {\n        \"title\": \"mock item\",\n        \"state\": \"open\"\n      }\n    ],\n    \"pages_fetched\": 1,\n    \"truncated\": false\n  }\n}",
+                "version": "3.1.1",
+                "name": "Generic HTTP",
+                "operationTitle": "HTTP Paginate",
+                "step_variables": [],
+                "pickFromTenant": false,
+                "config": ""
+              },
+              "status": null,
+              "top": "380",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
+              "group": null,
+              "uuid": "1e6540f8-b343-5f77-9aa5-8de1d920866e"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Pages OK",
+              "description": null,
+              "arguments": {
+                "conditions": [
+                  {
+                    "option": "pages read",
+                    "condition": "{{ (vars.steps.Fetch_Pages.data is defined and vars.steps.Fetch_Pages.data is not none and vars.steps.Fetch_Pages.data['items'] is defined and vars.steps.Fetch_Pages.data['items'] is not none) | bool }}",
+                    "step_iri": "/api/3/workflow_steps/837cc5c7-86f3-5917-bedd-a771448a0533",
+                    "step_name": "Summarise Digest"
+                  },
+                  {
+                    "option": "Else",
+                    "default": true,
+                    "step_iri": "/api/3/workflow_steps/232028f6-e894-5de8-984b-7c5cadfaca7b",
+                    "step_name": "Summarise Fetch Problem"
+                  }
+                ]
+              },
+              "status": null,
+              "top": "510",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/12254cf5-5db7-4b1a-8cb1-3af081924b28",
+              "group": null,
+              "uuid": "3fb9b6bb-7a5d-5eee-9978-11631000ac37"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Summarise Digest",
+              "description": null,
+              "arguments": {
+                "connector": "code-snippet",
+                "operation": "python_inline_code_editor",
+                "operationTitle": "Execute Python Code",
+                "version": "2.1.4",
+                "step_variables": [],
+                "params": {
+                  "python_function": "titles = {{ vars.steps.Fetch_Pages.data['items'] | map(attribute='title', default='') | map('default', '', true) | list | tojson }}\nstates = {{ vars.steps.Fetch_Pages.data['items'] | map(attribute='state', default='') | map('default', '', true) | list | tojson }}\npages = {{ vars.steps.Fetch_Pages.data.pages_fetched }}\ntruncated = {{ vars.steps.Fetch_Pages.data.truncated }}\nopen_count = 0\nfor s in states:\n    if s == 'open':\n        open_count = open_count + 1\nprint({'pages_fetched': pages, 'truncated': truncated, 'total': len(titles), 'open': open_count, 'other': len(states) - open_count, 'latest': titles[:3]})\n"
+                },
+                "config": "842fbb9a-85d9-40d0-9ea1-9f38c5f47b01"
+              },
+              "status": null,
+              "top": "640",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/1fdd14cc-d6b4-4335-a3af-ab49c8ed2fd8",
+              "group": null,
+              "uuid": "837cc5c7-86f3-5917-bedd-a771448a0533"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Done",
+              "description": null,
+              "arguments": {
+                "summary": "DIGEST: {{ vars.steps.Summarise_Digest.data.code_output.total }} row(s) over {{ vars.steps.Summarise_Digest.data.code_output.pages_fetched }} page(s){{ ', truncated at the page cap' if vars.steps.Summarise_Digest.data.code_output.truncated else '' }} \u2014 {{ vars.steps.Summarise_Digest.data.code_output.open }} open, {{ vars.steps.Summarise_Digest.data.code_output.other }} other. Newest: {{ vars.steps.Summarise_Digest.data.code_output.latest | join(' | ') }}"
+              },
+              "status": null,
+              "top": "770",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/04d0cf46-b6a8-42c4-8683-60a7eaa69e8f",
+              "group": null,
+              "uuid": "4621d311-54f7-59f4-b6dd-bd4275b8af04"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Summarise Fetch Problem",
+              "description": null,
+              "arguments": {
+                "summary": "DIGEST FAILED: the paginated API at {{ vars.input.params.list_url | default('https://api.github.com/repos/ftnt-dspille/soarshelf', true) }} did not return pages to walk. The URL must serve a JSON array of objects and accept a page query parameter."
+              },
+              "status": null,
+              "top": "640",
+              "left": "540",
+              "stepType": "/api/3/workflow_step_types/04d0cf46-b6a8-42c4-8683-60a7eaa69e8f",
+              "group": null,
+              "uuid": "232028f6-e894-5de8-984b-7c5cadfaca7b"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "End",
+              "description": null,
+              "arguments": {
+                "connector": "cyops_utilities",
+                "operation": "no_op",
+                "config": "",
+                "params": {},
+                "version": "3.7.3",
+                "name": "Utilities",
+                "operationTitle": "Utils: No Operation",
+                "step_variables": [],
+                "pickFromTenant": false
+              },
+              "status": null,
+              "top": "900",
+              "left": "540",
+              "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
+              "group": null,
+              "uuid": "1cb78e1b-04a0-5525-92e6-ddfa2bac1a4a"
+            }
+          ],
+          "routes": [
+            {
+              "@type": "WorkflowRoute",
+              "name": "Start -> Set Paging",
+              "targetStep": "/api/3/workflow_steps/ea16d9e6-92c9-5cea-90b8-97ceb786858f",
+              "sourceStep": "/api/3/workflow_steps/c29ea8e4-adc1-5bdb-b62c-47bae21e7856",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "2d83037b-8371-5f29-89a7-4d0a2a7f8617"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Set Paging -> Fetch Pages",
+              "targetStep": "/api/3/workflow_steps/1e6540f8-b343-5f77-9aa5-8de1d920866e",
+              "sourceStep": "/api/3/workflow_steps/ea16d9e6-92c9-5cea-90b8-97ceb786858f",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "cbd9e993-96b9-5eff-b480-baf83eec239f"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Fetch Pages -> Pages OK",
+              "targetStep": "/api/3/workflow_steps/3fb9b6bb-7a5d-5eee-9978-11631000ac37",
+              "sourceStep": "/api/3/workflow_steps/1e6540f8-b343-5f77-9aa5-8de1d920866e",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "ba538396-4576-5ecb-8d20-9e9bd9106c0b"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Pages OK -> Summarise Digest",
+              "targetStep": "/api/3/workflow_steps/837cc5c7-86f3-5917-bedd-a771448a0533",
+              "sourceStep": "/api/3/workflow_steps/3fb9b6bb-7a5d-5eee-9978-11631000ac37",
+              "label": "pages read",
+              "isExecuted": false,
+              "group": null,
+              "uuid": "73adffa7-f772-50c7-a61e-4b6ba0094f44"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Pages OK -> Summarise Fetch Problem",
+              "targetStep": "/api/3/workflow_steps/232028f6-e894-5de8-984b-7c5cadfaca7b",
+              "sourceStep": "/api/3/workflow_steps/3fb9b6bb-7a5d-5eee-9978-11631000ac37",
+              "label": "Else",
+              "isExecuted": false,
+              "group": null,
+              "uuid": "7ec880b7-f3e2-55ec-a035-3babb848837c"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Summarise Digest -> Done",
+              "targetStep": "/api/3/workflow_steps/4621d311-54f7-59f4-b6dd-bd4275b8af04",
+              "sourceStep": "/api/3/workflow_steps/837cc5c7-86f3-5917-bedd-a771448a0533",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "fce69482-f2c8-5c76-9e72-82d95843f6ff"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Done -> End",
+              "targetStep": "/api/3/workflow_steps/1cb78e1b-04a0-5525-92e6-ddfa2bac1a4a",
+              "sourceStep": "/api/3/workflow_steps/4621d311-54f7-59f4-b6dd-bd4275b8af04",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "c5c656c1-9f42-5409-9df2-5e1a5e9482b5"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Summarise Fetch Problem -> End",
+              "targetStep": "/api/3/workflow_steps/1cb78e1b-04a0-5525-92e6-ddfa2bac1a4a",
+              "sourceStep": "/api/3/workflow_steps/232028f6-e894-5de8-984b-7c5cadfaca7b",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "6c59b593-c63e-5461-9059-5b4019da05a3"
+            }
+          ],
+          "groups": [],
+          "priority": "/api/3/picklists/9e8d41e4-8ada-4a2c-bd02-07f62c6d0a00",
+          "playbookOrigin": null,
+          "isEditable": true,
+          "uuid": "ebaf19cd-6015-5493-a58e-383594e0d65e",
+          "owners": [],
+          "isPrivate": false
         }
-      ],
-      "uuid": "580186fc-19ce-4829-811b-f1fbe07a95da"
+      ]
     }
   ]
 }

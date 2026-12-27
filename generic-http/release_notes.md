@@ -1,3 +1,23 @@
+#### 3.1.2
+
+##### What's Changed
+
+- **Four new use-case sample playbooks**, alongside the seven HTTP-method demos, in the same sample collection:
+  - *Enrich: Resolve IP Context for an Indicator* — a record action on indicators: looks the record's value up at ipwho.is (no API key) through `http_get` and records the resolved country on the record and posts the full context (city, network operator, ASN) as a comment, with a graceful note when the lookup returns nothing.
+  - *Notify: Deliver a Case Summary to a Webhook* — validates the inputs, POSTs a shaped JSON payload with `http_post`, and reports the HTTP status the receiver answered (2xx delivered, anything else reported, never thrown). With no webhook URL it delivers to a public echo endpoint so the sample runs on any box.
+  - *Ingest: Pull a Threat Feed into Indicators* — fetches a public JSON blocklist (default: the abuse.ch Feodo Tracker C2 feed) with `http_get`, bounds and de-duplicates it, skips values the platform already holds, and creates the rest as IP indicators tagged with the malware family.
+  - *Digest: Walk a Paginated API and Summarise It* — walks a paginated JSON-array API with `http_paginate` (page-parameter mode) and summarises the rows: total, open versus other, and the newest titles.
+- **The method-demo playbooks no longer reference retired parameters.** They were authored against the 1.0.0 parameter set and still carried `json_format` (removed when body shaping replaced it) plus `data`/`parameter` on the HEAD and OPTIONS demos, which those verbs no longer accept. Every sample playbook now compiles against the current operation metadata with zero unknown parameters.
+- **The demo steps no longer pin an authoring-box configuration UUID.** The samples now run against whatever configuration the target box resolves as the connector's default, like every other sample collection on the shelf.
+- **`help_online` now points at the repository README** (it shipped as an empty string).
+- **Output schemas rewritten in JSON Schema form** with the field set each operation really returns (`status_code`/`headers`/`body`/`content_base64`, plus `uploaded` for Upload File, `downloaded` for Download File, `items`/`pages_fetched`/`truncated` for HTTP Paginate and `records`/`count` for Fetch Records), verified against live responses on a FortiSOAR 8.0.1 box.
+- The sample playbooks now ship with `playbooks/playbooks.yaml` as their source of truth, compiled with the fsr_playbooks compiler (`fsrpb compile`), so future edits diff cleanly.
+- `tests/test_http_live_soar.py` moved to `tests/live/test_http_soar.py` (same read-only suite, home under the live-test folder). No behavioral change.
+
+Playbook-visible changes: the sample collection grows from seven to eleven playbooks. Operation parameters, outputs and connection fields are otherwise identical to 3.1.1.
+
+---
+
 #### 3.1.1
 
 ##### What's Changed

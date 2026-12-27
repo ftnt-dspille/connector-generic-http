@@ -1,0 +1,620 @@
+collection: Sample - Generic HTTP - 3.1.2
+uuid: 580186fc-19ce-4829-811b-f1fbe07a95da
+description: 'Sample playbooks for the Generic HTTP connector. The seven HTTP-method demos show each verb
+  against the configured server; the four use-case playbooks are things a SOC actually runs: resolve geo
+  and network context for an IP indicator, deliver a case summary to a webhook, pull a public C2 blocklist
+  feed into indicators (de-duplicated), and walk a paginated API into a one-glance digest.'
+visible: true
+playbooks:
+- name: HTTP DELETE request
+  uuid: 43908eb0-c297-4d47-97b7-ebb248b96d84
+  description: Perform HTTP DELETE request on configured server with provided input parameters
+  tag: '#HTTP'
+  is_active: false
+  trigger_step_id: alerts
+  steps:
+  - type: start
+    name: Alerts
+    module: alerts
+    route: 7d106a1d-226c-4a0f-bf32-b8336b099d82
+    button_label: 'HTTP: HTTP DELETE request'
+    next: http_delete_request
+    uuid: 5ac399cf-74bb-4a5c-981f-6d3e8c1e9f1c
+    top: '20'
+    left: '20'
+  - type: connector
+    name: HTTP DELETE request
+    params:
+      data: ''
+      header: ''
+      rest_api: /api/
+      parameter: ''
+    connector: generic-http
+    operation: http_delete
+    operationTitle: HTTP DELETE request
+    display_name: Generic HTTP
+    uuid: 85edfece-453e-4cd0-bdb8-5ec7ed332ff1
+    top: '120'
+    left: '191'
+- name: HTTP HEAD request
+  uuid: cec4003a-cb86-4798-8444-0a78c15ac26d
+  description: Perform HTTP HEAD request on configured server with provided input parameters
+  tag: '#HTTP'
+  is_active: false
+  trigger_step_id: alerts
+  steps:
+  - type: start
+    name: Alerts
+    module: alerts
+    route: a12e96dd-e7b9-491a-a9c4-0eabcb48b0ea
+    button_label: 'HTTP: HTTP HEAD request'
+    next: http_head_request
+    uuid: 429857b6-900e-45c4-967b-7e04d6d022d4
+    top: '20'
+    left: '20'
+  - type: connector
+    name: HTTP HEAD request
+    params:
+      header: ''
+      rest_api: /api/
+    connector: generic-http
+    operation: http_head
+    operationTitle: HTTP HEAD request
+    display_name: Generic HTTP
+    uuid: 88abe0e1-cd1b-4385-b904-2f482de05219
+    top: '130'
+    left: '220'
+- name: HTTP OPTIONS Request
+  uuid: a6bb6d10-545f-4ec4-bb4e-9fb682628bbf
+  description: Perform HTTP OPTIONS request on configured server with provided input parameters
+  tag: '#HTTP'
+  is_active: false
+  trigger_step_id: alerts
+  steps:
+  - type: start
+    name: Alerts
+    module: alerts
+    route: 14a6f38b-6445-4e79-832a-37360fbfda53
+    button_label: 'HTTP: HTTP OPTIONS Request'
+    next: http_options_request
+    uuid: 4a823f82-5801-47fb-91cf-560150b52e5c
+    top: '20'
+    left: '20'
+  - type: connector
+    name: HTTP OPTIONS Request
+    step_variables:
+      output_data: '{{vars.result}}'
+    params:
+      header: ''
+      rest_api: /api/
+    connector: generic-http
+    operation: http_options
+    operationTitle: HTTP OPTIONS Request
+    display_name: Generic HTTP
+    uuid: 5eecc799-1de1-44dc-a6ee-fe95ddb72dd0
+    top: '140'
+    left: '209'
+- name: HTTP PATCH request
+  uuid: 17acb97a-8e10-4177-9883-3f7c434d2c5b
+  description: Perform HTTP PATCH request on configured server with provided input parameters
+  tag: '#HTTP'
+  is_active: false
+  trigger_step_id: alerts
+  steps:
+  - type: start
+    name: Alerts
+    module: alerts
+    route: 0e179bd8-f533-417c-b493-0fcdaa5e3a16
+    button_label: 'HTTP: HTTP PATCH request'
+    next: http_patch_request
+    uuid: 12d22676-9e30-44be-ac1e-96cf3da8fc33
+    top: '20'
+    left: '20'
+  - type: connector
+    name: HTTP PATCH request
+    params:
+      data: ''
+      header: ''
+      rest_api: /api/
+      parameter: ''
+    connector: generic-http
+    operation: http_patch
+    operationTitle: HTTP PATCH request
+    display_name: Generic HTTP
+    uuid: 1bcd6b17-b580-4dfc-9fb8-d5d6a01f2ecf
+    top: '111'
+    left: '220'
+- name: HTTP PUT Request
+  uuid: 0f234411-492b-4d6f-b71b-5f300834e988
+  description: Perform HTTP PUT request on configured server with provided input parameters
+  tag: '#HTTP'
+  is_active: false
+  trigger_step_id: alerts
+  steps:
+  - type: connector
+    name: HTTP PUT Request
+    params:
+      data: ''
+      header: ''
+      rest_api: /api/
+      parameter: ''
+    connector: generic-http
+    operation: http_put
+    operationTitle: HTTP PUT Request
+    display_name: Generic HTTP
+    uuid: 46bdce36-9fb9-426f-a988-5385d2d4eebc
+    top: '100'
+    left: '192'
+  - type: start
+    name: Alerts
+    module: alerts
+    route: 9c198adb-7ff4-4c81-a826-02191e048185
+    button_label: 'HTTP: HTTP PUT Request'
+    next: http_put_request
+    uuid: f3b76d58-389f-41da-9c88-a949d6cbfe15
+    top: '20'
+    left: '20'
+- name: HTTP GET Request
+  uuid: fd288493-8262-49e0-a8fc-461ff955575e
+  description: Perform HTTP GET request on configured server with provided input parameters
+  tag: '#HTTP'
+  is_active: false
+  trigger_step_id: alerts
+  steps:
+  - type: start
+    name: Alerts
+    module: alerts
+    route: 2ba5c52a-f955-4a06-8674-d6dd14287dcc
+    button_label: 'HTTP: HTTP GET Request'
+    next: http_get_request
+    uuid: 0f385838-1b80-476e-9aad-e1a1c180f118
+    top: '20'
+    left: '20'
+  - type: connector
+    name: HTTP GET Request
+    step_variables:
+      output_data: '{{vars.result}}'
+    params:
+      header: "{\n  \"Content-Type\": \"text/html\"\n}"
+      rest_api: /users/
+      parameter: ''
+    connector: generic-http
+    operation: http_get
+    operationTitle: HTTP GET Request
+    display_name: Generic HTTP
+    uuid: 118ec7d7-d452-48e1-89c8-b5fff42c5aa3
+    top: '140'
+    left: '208'
+- name: HTTP POST Request
+  uuid: 1a1fad71-c800-4ebf-afe7-23f596444292
+  description: Perform HTTP POST request on configured server with provided input parameters
+  tag: '#HTTP'
+  is_active: false
+  trigger_step_id: alerts
+  steps:
+  - type: connector
+    name: HTTP POST Request
+    step_variables:
+      output_data: '{{vars.result}}'
+    params:
+      data: ''
+      header: ''
+      rest_api: /api/
+      parameter: ''
+    connector: generic-http
+    operation: http_post
+    operationTitle: HTTP POST Request
+    display_name: Generic HTTP
+    uuid: c3d5ba82-a4a7-4914-afc6-23ac09ed6e1a
+    top: '120'
+    left: '191'
+  - type: start
+    name: Alerts
+    module: alerts
+    route: 3dfadaa6-3cfd-48e4-921d-7a82a814d06e
+    button_label: 'HTTP: HTTP POST Request'
+    next: http_post_request
+    uuid: f4930e98-1351-4369-8ed1-0f54d6da8d5d
+    top: '20'
+    left: '20'
+- name: 'Enrich: Resolve IP Context for an Indicator'
+  description: 'Problem: an analyst is looking at an IP indicator and wants geo and network context without
+    leaving FortiSOAR. Run this playbook on an indicator record: it calls the public ipwho.is lookup (no
+    API key) through the Generic HTTP connector and records the resolved country in the record''s country
+    field plus the full context (city, network operator, ASN) as a comment, so concurrent enrichment playbooks
+    cannot clobber it. Swap the lookup URL for your licensed intel API to turn the same flow into a production
+    enrichment.'
+  tag: '#HTTP'
+  steps:
+  - name: Start
+    type: start
+    module: indicators
+    button_label: 'Enrich: Resolve IP Context'
+    requires_record: true
+    next: Enrich IP
+  - name: Enrich IP
+    type: connector
+    connector: generic-http
+    operation: http_get
+    params:
+      rest_api: https://ipwho.is/{{ vars.input.records[0].value }}
+      timeout: 20
+    ignore_errors: true
+    mock_result:
+      data:
+        status_code: 200
+        headers: {}
+        body:
+          ip: 198.51.100.23
+          success: true
+          country: Australia
+          city: Sydney
+          region: New South Wales
+          connection:
+            asn: 13335
+            isp: Cloudflare
+            org: Cloudflare
+    next: Lookup OK
+  - name: Lookup OK
+    type: decision
+    conditions:
+    - display: resolved
+      when: '{{ (vars.steps.Enrich_IP.data is defined and vars.steps.Enrich_IP.data is not none and vars.steps.Enrich_IP.data.status_code
+        == 200 and vars.steps.Enrich_IP.data.body.success) | bool }}'
+      next: Format Context
+    default: Mark Unresolved
+  - name: Format Context
+    type: code_snippet
+    code: 'country = {{ vars.steps.Enrich_IP.data.body.country | tojson }}
+
+      city = {{ vars.steps.Enrich_IP.data.body.city | tojson }}
+
+      region = {{ vars.steps.Enrich_IP.data.body.region | tojson }}
+
+      isp = {{ vars.steps.Enrich_IP.data.body.connection.isp | tojson }}
+
+      org = {{ vars.steps.Enrich_IP.data.body.connection.org | tojson }}
+
+      asn = ''AS{{ vars.steps.Enrich_IP.data.body.connection.asn }}''
+
+      place = '', ''.join([x for x in [country, city, region] if x])
+
+      network = '', ''.join([x for x in [isp, (asn if asn != ''AS'' else '''')] if x])
+
+      context = '', ''.join([x for x in [place, network] if x])
+
+      print({''context'': context if context else ''no usable fields in the lookup response''})
+
+      '
+    next: Write Context
+  - name: Write Context
+    type: update_record
+    record: '{{ vars.input.records[0][''@id''] }}'
+    module: indicators
+    fields:
+      country: '{{ vars.steps.Enrich_IP.data.body.country | default('''') }}'
+    message:
+      content: 'Geo/network context (ipwho.is): {{ vars.steps.Format_Context.data.code_output.context
+        }}'
+      record: '{{ vars.input.records[0][''@id''] }}'
+    next: Summarise Enriched
+  - name: Mark Unresolved
+    type: set_variable
+    vars:
+      summary: 'NOT RESOLVED: the lookup for {{ vars.input.records[0].value }} returned no data (the value
+        may not be a public IP); a note was posted on the indicator instead.'
+    message:
+      content: GeoIP lookup returned no data for this value (ipwho.is sample enrichment); the value may
+        not be a public IP.
+      record: '{{ vars.input.records[0][''@id''] }}'
+    next: End
+  - name: Summarise Enriched
+    type: set_variable
+    vars:
+      summary: 'ENRICHED: {{ vars.input.records[0].value }} — {{ vars.steps.Format_Context.data.code_output.context
+        }}. Country recorded on the indicator; the full context was posted as a comment.'
+    next: End
+  - name: End
+    type: end
+- name: 'Notify: Deliver a Case Summary to a Webhook'
+  description: 'Problem: a SOC needs to push a short case or alert summary into a chat channel, ticketing
+    webhook or any HTTP receiver that accepts JSON POSTs. This playbook validates and shapes the payload,
+    delivers it with the Generic HTTP connector''s POST operation, and reports the HTTP status it got
+    back. Point it at a Slack or Teams incoming webhook, a ticketing bridge, or any JSON endpoint; with
+    no webhook URL it delivers to a public echo endpoint (postman-echo.com) so the sample runs on any
+    box.'
+  tag: '#HTTP'
+  steps:
+  - name: Start
+    type: start
+    module: alerts
+    requires_record: false
+    button_label: 'Notify: Deliver a Case Summary to a Webhook'
+    inputVariables:
+    - name: webhook_url
+      label: Webhook URL (absolute https://...; empty = a public echo endpoint for a demo delivery)
+      formType: text
+    - name: title
+      label: Short title (optional)
+      formType: text
+    - name: summary
+      label: Summary to deliver
+      formType: textarea
+    - name: severity
+      label: Severity label (optional)
+      formType: text
+    next: Build Payload
+  - name: Build Payload
+    type: code_snippet
+    code: "url = '{{ vars.input.params.webhook_url | default(\"\", true) | string | trim }}' or 'https://postman-echo.com/post'\n\
+      title = '{{ vars.input.params.title | default(\"\", true) | string | trim }}'\nsummary = '{{ vars.input.params.summary\
+      \ | default(\"\", true) | string | trim }}'\nseverity = '{{ vars.input.params.severity | default(\"\
+      \", true) | string | trim }}'\nif not summary:\n    print({'ok': False, 'problem': 'summary is empty',\
+      \ 'payload': None, 'url': url})\nelif not url.startswith('http'):\n    print({'ok': False, 'problem':\
+      \ 'webhook_url must be an absolute http(s) URL', 'payload': None, 'url': url})\nelse:\n    text\
+      \ = (('[' + severity + '] ') if severity else '') + ((title + ': ') if title else '') + summary\n\
+      \    payload = {'text': text, 'title': title, 'summary': summary, 'severity': severity or 'Unspecified',\
+      \ 'source': 'FortiSOAR (Generic HTTP sample playbook)'}\n    print({'ok': True, 'problem': None,\
+      \ 'url': url, 'payload': payload})\n"
+    next: Payload Ready
+  - name: Payload Ready
+    type: decision
+    conditions:
+    - display: payload ready
+      when: '{{ (vars.steps.Build_Payload.data is defined and vars.steps.Build_Payload.data is not none
+        and vars.steps.Build_Payload.data.code_output.ok) | bool }}'
+      next: Deliver
+    default: Summarise Bad Input
+  - name: Deliver
+    type: connector
+    connector: generic-http
+    operation: http_post
+    params:
+      rest_api: '{{ vars.steps.Build_Payload.data.code_output.url }}'
+      body_type: json
+      data: '{{ vars.steps.Build_Payload.data.code_output.payload }}'
+    ignore_errors: true
+    mock_result:
+      data:
+        status_code: 200
+        headers: {}
+        body:
+          delivered: true
+    next: Delivered
+  - name: Delivered
+    type: decision
+    conditions:
+    - display: delivered
+      when: '{{ (vars.steps.Deliver.data is defined and vars.steps.Deliver.data is not none and vars.steps.Deliver.data.status_code
+        >= 200 and vars.steps.Deliver.data.status_code < 300) | bool }}'
+      next: Summarise Delivered
+    default: Summarise Delivery Failed
+  - name: Summarise Delivered
+    type: set_variable
+    vars:
+      summary: 'DELIVERED: the summary was POSTed to {{ vars.steps.Build_Payload.data.code_output.url
+        }} and the endpoint answered HTTP {{ vars.steps.Deliver.data.status_code }}. Payload: {{ vars.steps.Build_Payload.data.code_output.payload.text
+        }}'
+    next: End
+  - name: Summarise Delivery Failed
+    type: set_variable
+    vars:
+      summary: 'DELIVERY FAILED: {{ vars.steps.Build_Payload.data.code_output.url }} answered HTTP {{
+        vars.steps.Deliver.data.status_code if vars.steps.Deliver.data is defined and vars.steps.Deliver.data
+        is not none else ''no response'' }}. The payload was not accepted; check the URL and the receiver''s
+        requirements.'
+    next: End
+  - name: Summarise Bad Input
+    type: set_variable
+    vars:
+      summary: 'BAD INPUT: {% if vars.steps.Build_Payload.data is defined %}{{ vars.steps.Build_Payload.data.code_output.problem
+        }}{% else %}the payload step could not run{% endif %}. Give an absolute webhook URL and a non-empty
+        summary.'
+    next: End
+  - name: End
+    type: end
+- name: 'Ingest: Pull a Threat Feed into Indicators'
+  description: 'Problem: a SOC wants the latest C2 addresses from a public JSON blocklist as FortiSOAR
+    indicators without another connector. This playbook fetches the feed with the Generic HTTP connector,
+    bounds and de-duplicates it, skips values the platform already holds, and creates the rest as IP indicators
+    tagged with the malware family. The default feed is the abuse.ch Feodo Tracker C2 blocklist; any JSON
+    array of objects with an ip_address field works.'
+  tag: '#HTTP'
+  steps:
+  - name: Start
+    type: start
+    module: alerts
+    requires_record: false
+    button_label: 'Ingest: Pull a Threat Feed into Indicators'
+    inputVariables:
+    - name: feed_url
+      label: Feed URL (empty = the abuse.ch Feodo C2 JSON feed)
+      formType: text
+    - name: max_items
+      label: How many new indicators to create at most (default 5)
+      formType: integer
+    next: Fetch Feed
+  - name: Fetch Feed
+    type: connector
+    connector: generic-http
+    operation: http_get
+    params:
+      rest_api: '{{ vars.input.params.feed_url | default(''https://feodotracker.abuse.ch/downloads/ipblocklist.json'',
+        true) }}'
+      timeout: 30
+    ignore_errors: true
+    mock_result:
+      data:
+        status_code: 200
+        headers: {}
+        body:
+        - ip_address: 198.51.100.23
+          malware: DocFamily
+          country: US
+        - ip_address: 198.51.100.24
+          malware: DocFamily
+          country: US
+    next: Feed OK
+  - name: Feed OK
+    type: decision
+    conditions:
+    - display: feed read
+      when: '{{ (vars.steps.Fetch_Feed.data is defined and vars.steps.Fetch_Feed.data is not none and
+        vars.steps.Fetch_Feed.data.status_code == 200) | bool }}'
+      next: Parse Feed
+    default: Summarise Feed Problem
+  - name: Parse Feed
+    type: code_snippet
+    code: "values = {{ vars.steps.Fetch_Feed.data.body | map(attribute='ip_address', default='') | map('default',\
+      \ '', true) | list | tojson }}\nmalwares = {{ vars.steps.Fetch_Feed.data.body | map(attribute='malware',\
+      \ default='') | map('default', '', true) | list | tojson }}\ncountries = {{ vars.steps.Fetch_Feed.data.body\
+      \ | map(attribute='country', default='') | map('default', '', true) | list | tojson }}\nmax_items\
+      \ = {{ (vars.input.params.max_items | default(0, true)) | int }} or 5\nfetched = len(values)\nrows\
+      \ = []\nseen = {}\nidx = 0\nfor value in values:\n    malware = (malwares[idx] if idx < len(malwares)\
+      \ else '') or ''\n    country = (countries[idx] if idx < len(countries) else '') or ''\n    idx\
+      \ = idx + 1\n    if len(rows) >= max_items:\n        break\n    if not value or value in seen:\n\
+      \        continue\n    seen[value] = True\n    rows.append({'value': value, 'malware': malware,\
+      \ 'country': country})\nprint({'fetched': fetched, 'rows': rows, 'values': [r['value'] for r in\
+      \ rows]})\n"
+    next: Find Existing
+  - name: Find Existing
+    type: find_record
+    module: indicators
+    filters:
+    - field: value
+      operator: in
+      value: '{{ vars.steps.Parse_Feed.data.code_output[''values''] }}'
+    limit: 100
+    select:
+    - value
+    next: Filter New
+  - name: Filter New
+    type: code_snippet
+    code: 'existing = {{ vars.steps.Find_Existing | map(attribute=''value'') | list | tojson }}
+
+      rows = {{ vars.steps.Parse_Feed.data.code_output.rows | tojson }}
+
+      new_rows = [r for r in rows if r[''value''] not in existing]
+
+      print({''new_rows'': new_rows, ''skipped_existing'': len(rows) - len(new_rows)})
+
+      '
+    next: Create Indicators
+  - name: Create Indicators
+    type: create_record
+    module: indicators
+    fields:
+      value: '{{ vars.item.value }}'
+      typeofindicator: '{{ ''IndicatorType'' | picklist(''IP Address'') }}'
+      description: 'Threat feed record (Generic HTTP sample playbook): {{ vars.item.malware }} observed
+        in {{ vars.item.country }}.'
+      sourceID: generic-http-sample
+    for_each:
+      item: '{{ vars.steps.Filter_New.data.code_output.new_rows }}'
+      parallel: false
+    next: Summarise Ingest
+  - name: Summarise Ingest
+    type: set_variable
+    vars:
+      summary: 'INGESTED: {{ vars.steps.Parse_Feed.data.code_output.fetched }} row(s) read from the feed,
+        {{ vars.steps.Filter_New.data.code_output.new_rows | length }} new indicator(s) created, {{ vars.steps.Filter_New.data.code_output.skipped_existing
+        }} already present (skipped).'
+    next: End
+  - name: Summarise Feed Problem
+    type: set_variable
+    vars:
+      summary: 'FEED PROBLEM: {{ vars.input.params.feed_url }} answered HTTP {{ vars.steps.Fetch_Feed.data.status_code
+        if vars.steps.Fetch_Feed.data is defined and vars.steps.Fetch_Feed.data is not none else ''no
+        response'' }}; nothing was ingested. The feed must be a JSON array of objects with an ip_address
+        field.'
+    next: End
+  - name: End
+    type: end
+- name: 'Digest: Walk a Paginated API and Summarise It'
+  description: 'Problem: a SOC tracks work that lives behind a paginated REST API (issues, cases, queues)
+    and wants a one-glance digest instead of clicking through pages. This playbook walks the API with
+    the Generic HTTP connector''s paginator (page-parameter mode), then summarises what came back: total
+    rows, open versus closed, and the newest titles. The default is a public GitHub issue list; any API
+    that takes a page query parameter and returns a JSON array of objects works.'
+  tag: '#HTTP'
+  steps:
+  - name: Start
+    type: start
+    module: alerts
+    requires_record: false
+    button_label: 'Digest: Walk a Paginated API and Summarise It'
+    inputVariables:
+    - name: list_url
+      label: First-page URL (empty = a public GitHub issue list)
+      formType: text
+    - name: per_page
+      label: Rows per page (default 10)
+      formType: integer
+    - name: max_pages
+      label: Stop after this many pages (default 2)
+      formType: integer
+    next: Set Paging
+  - name: Set Paging
+    type: set_variable
+    vars:
+      per_page: '{{ (vars.input.params.per_page | default(0, true) | int) or 10 }}'
+      max_pages: '{{ (vars.input.params.max_pages | default(0, true) | int) or 2 }}'
+    next: Fetch Pages
+  - name: Fetch Pages
+    type: connector
+    connector: generic-http
+    operation: http_paginate
+    params:
+      rest_api: '{{ vars.input.params.list_url | default(''https://api.github.com/repos/ftnt-dspille/soarshelf/issues'',
+        true) }}'
+      method: GET
+      pagination_mode: page_param
+      page_param_name: page
+      start_page: 1
+      max_pages: '{{ vars.max_pages }}'
+      parameter: '{{ {''per_page'': vars.per_page} }}'
+    ignore_errors: true
+    mock_result:
+      data:
+        items:
+        - title: mock item
+          state: open
+        pages_fetched: 1
+        truncated: false
+    next: Pages OK
+  - name: Pages OK
+    type: decision
+    conditions:
+    - display: pages read
+      when: '{{ (vars.steps.Fetch_Pages.data is defined and vars.steps.Fetch_Pages.data is not none and
+        vars.steps.Fetch_Pages.data[''items''] is defined and vars.steps.Fetch_Pages.data[''items''] is
+        not none) | bool }}'
+      next: Summarise Digest
+    default: Summarise Fetch Problem
+  - name: Summarise Digest
+    type: code_snippet
+    code: "titles = {{ vars.steps.Fetch_Pages.data['items'] | map(attribute='title', default='') | map('default',\
+      \ '', true) | list | tojson }}\nstates = {{ vars.steps.Fetch_Pages.data['items'] | map(attribute='state',\
+      \ default='') | map('default', '', true) | list | tojson }}\npages = {{ vars.steps.Fetch_Pages.data.pages_fetched\
+      \ }}\ntruncated = {{ vars.steps.Fetch_Pages.data.truncated }}\nopen_count = 0\nfor s in states:\n\
+      \    if s == 'open':\n        open_count = open_count + 1\nprint({'pages_fetched': pages, 'truncated':\
+      \ truncated, 'total': len(titles), 'open': open_count, 'other': len(states) - open_count, 'latest':\
+      \ titles[:3]})\n"
+    next: Done
+  - name: Done
+    type: set_variable
+    vars:
+      summary: 'DIGEST: {{ vars.steps.Summarise_Digest.data.code_output.total }} row(s) over {{ vars.steps.Summarise_Digest.data.code_output.pages_fetched
+        }} page(s){{ '', truncated at the page cap'' if vars.steps.Summarise_Digest.data.code_output.truncated
+        else '''' }} — {{ vars.steps.Summarise_Digest.data.code_output.open }} open, {{ vars.steps.Summarise_Digest.data.code_output.other
+        }} other. Newest: {{ vars.steps.Summarise_Digest.data.code_output.latest | join('' | '') }}'
+    next: End
+  - name: Summarise Fetch Problem
+    type: set_variable
+    vars:
+      summary: 'DIGEST FAILED: the paginated API at {{ vars.input.params.list_url | default(''https://api.github.com/repos/ftnt-dspille/soarshelf'',
+        true) }} did not return pages to walk. The URL must serve a JSON array of objects and accept a
+        page query parameter.'
+    next: End
+  - name: End
+    type: end

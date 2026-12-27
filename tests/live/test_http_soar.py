@@ -5,7 +5,7 @@ that the connector handles actual FSR JSON-LD responses, pagination, file
 downloads, attachment IRIs, and the Authorization: API-KEY scheme.
 
 Enable with:
-    RUN_SOAR_LIVE_TESTS=1 pytest tests/test_http_live_soar.py -v
+    RUN_SOAR_LIVE_TESTS=1 pytest tests/live/test_http_soar.py -v
 
 Credentials are read from a .env file at the repo root (BASE_URL + API_KEY),
 or the BASE_URL / API_KEY environment variables. API_KEY is sent verbatim in
