@@ -1,0 +1,35 @@
+{
+  "schema_version": "1",
+  "name": "generic-http",
+  "version": "0.1.0",
+  "vendor": "Generic",
+  "product": "Generic REST API",
+  "connector": "generic-http",
+  "operations": [
+    "http_request",
+    "http_get",
+    "http_post",
+    "http_put",
+    "http_patch",
+    "http_delete",
+    "http_head",
+    "http_options",
+    "http_paginate",
+    "fetch_records",
+    "upload_file",
+    "download_file"
+  ],
+  "data_class": "synthetic",
+  "recorded_at": null,
+  "api_version": "throwaway local JSON API (test container)",
+  "sources": [
+    {
+      "vendor": "Generic",
+      "api_version": "local test API",
+      "docs": "README"
+    }
+  ],
+  "match": {
+    "query": "relaxed"
+  }
+}

@@ -1,0 +1,55 @@
+{
+  "name": "http_options ok-normal step 0",
+  "priority": 5,
+  "request": {
+    "method": "OPTIONS",
+    "urlPath": "/"
+  },
+  "response": {
+    "status": 204
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "http_options",
+      "case": "ok-normal",
+      "step": 0,
+      "kind": "success",
+      "provenance": "recorded",
+      "auth": true,
+      "exchange": {
+        "query": {},
+        "request_headers": {
+          "accept": "*/*"
+        },
+        "request_body": null
+      },
+      "case_meta": {
+        "config": {
+          "server_url": "host-877124e0",
+          "auth_type": "Bearer Token",
+          "bearer_token": "text-7c209580",
+          "timeout": 10,
+          "verify_ssl": false,
+          "max_retries": 0,
+          "return_on_error": true
+        },
+        "params": {
+          "rest_api": "https://h08f7c60b.example.com"
+        },
+        "variant": "normal",
+        "data_class": "synthetic",
+        "note": "",
+        "result": {
+          "status_code": 204,
+          "headers": {
+            "Server": "BaseHTTP/0.6 Python/3.11.18",
+            "Date": "Mon, 28 Dec 2026 23:25:42 GMT",
+            "Allow": "GET, HEAD, POST, PUT, PATCH, DELETE, OPTIONS",
+            "Content-Length": "0"
+          }
+        },
+        "error": null
+      }
+    }
+  }
+}

@@ -1,0 +1,57 @@
+{
+  "name": "http_request err-404 step 0",
+  "priority": 5,
+  "request": {
+    "method": "GET",
+    "urlPath": "/"
+  },
+  "response": {
+    "status": 404,
+    "headers": {
+      "content-type": "application/json"
+    },
+    "jsonBody": {
+      "error": "not found"
+    }
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "http_request",
+      "case": "err-404",
+      "step": 0,
+      "kind": "error",
+      "provenance": "recorded",
+      "auth": true,
+      "exchange": {
+        "query": {},
+        "request_headers": {
+          "accept": "*/*"
+        },
+        "request_body": null
+      },
+      "case_meta": {
+        "config": {
+          "server_url": "host-877124e0",
+          "auth_type": "Bearer Token",
+          "bearer_token": "text-7c209580",
+          "timeout": 10,
+          "verify_ssl": false,
+          "max_retries": 0,
+          "return_on_error": false
+        },
+        "params": {
+          "method": "GET",
+          "rest_api": "https://hd3350488.example.com"
+        },
+        "variant": "404",
+        "data_class": "synthetic",
+        "note": "",
+        "result": null,
+        "error": {
+          "type": "ConnectorError",
+          "message": "text-633454a8"
+        }
+      }
+    }
+  }
+}

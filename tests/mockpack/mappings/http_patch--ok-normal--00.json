@@ -1,0 +1,73 @@
+{
+  "name": "http_patch ok-normal step 0",
+  "priority": 5,
+  "request": {
+    "method": "PATCH",
+    "urlPath": "/"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json"
+    },
+    "jsonBody": {
+      "id": 5,
+      "name": "text-81ffa863",
+      "severity": "high"
+    }
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "http_patch",
+      "case": "ok-normal",
+      "step": 0,
+      "kind": "success",
+      "provenance": "recorded",
+      "auth": true,
+      "exchange": {
+        "query": {},
+        "request_headers": {
+          "accept": "*/*",
+          "content-type": "application/json"
+        },
+        "request_body": "{\"severity\":\"high\"}"
+      },
+      "case_meta": {
+        "config": {
+          "server_url": "host-877124e0",
+          "auth_type": "Bearer Token",
+          "bearer_token": "text-7c209580",
+          "timeout": 10,
+          "verify_ssl": false,
+          "max_retries": 0,
+          "return_on_error": true
+        },
+        "params": {
+          "rest_api": "https://h87ac2bd9.example.com",
+          "body_type": "json",
+          "data": {
+            "severity": "high"
+          }
+        },
+        "variant": "normal",
+        "data_class": "synthetic",
+        "note": "",
+        "result": {
+          "status_code": 200,
+          "headers": {
+            "Server": "BaseHTTP/0.6 Python/3.11.18",
+            "Date": "Mon, 28 Dec 2026 23:25:42 GMT",
+            "Content-Type": "application/json",
+            "Content-Length": "60"
+          },
+          "body": {
+            "id": 5,
+            "name": "text-81ffa863",
+            "severity": "high"
+          }
+        },
+        "error": null
+      }
+    }
+  }
+}

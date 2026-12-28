@@ -1,0 +1,325 @@
+{
+  "data_class": "synthetic",
+  "connector_config": {
+    "server_url": "$env:MP_HTTP_BASE",
+    "auth_type": "Bearer Token",
+    "bearer_token": "$env:MP_HTTP_TOKEN",
+    "timeout": 10,
+    "verify_ssl": false,
+    "max_retries": 0,
+    "return_on_error": true
+  },
+  "cases": [
+    {
+      "operation": "http_request",
+      "case": "ok-normal",
+      "kind": "success",
+      "params": {
+        "method": "GET",
+        "rest_api": "$env:MP_HTTP_BASE/api/items",
+        "parameter": {
+          "page": 1,
+          "size": 3
+        }
+      }
+    },
+    {
+      "operation": "http_request",
+      "case": "err-404",
+      "kind": "error",
+      "params": {
+        "method": "GET",
+        "rest_api": "$env:MP_HTTP_BASE/api/items/999"
+      },
+      "variant": "404",
+      "config": {
+        "return_on_error": false
+      }
+    },
+    {
+      "operation": "http_get",
+      "case": "ok-normal",
+      "kind": "success",
+      "params": {
+        "rest_api": "$env:MP_HTTP_BASE/api/items",
+        "parameter": {
+          "page": 2,
+          "size": 4
+        }
+      }
+    },
+    {
+      "operation": "http_get",
+      "case": "ok-item",
+      "kind": "success",
+      "params": {
+        "rest_api": "$env:MP_HTTP_BASE/api/items/3"
+      }
+    },
+    {
+      "operation": "http_get",
+      "case": "err-404",
+      "kind": "error",
+      "params": {
+        "rest_api": "$env:MP_HTTP_BASE/api/items/999"
+      },
+      "variant": "404",
+      "config": {
+        "return_on_error": false
+      }
+    },
+    {
+      "operation": "http_get",
+      "case": "err-unauthorized",
+      "kind": "error",
+      "params": {
+        "rest_api": "$env:MP_HTTP_BASE/api/items"
+      },
+      "variant": "unauthorized",
+      "config": {
+        "return_on_error": false,
+        "bearer_token": "$env:MP_HTTP_BAD_TOKEN"
+      }
+    },
+    {
+      "operation": "http_post",
+      "case": "ok-normal",
+      "kind": "success",
+      "params": {
+        "rest_api": "$env:MP_HTTP_BASE/api/items?owner=mockpack-tmp",
+        "body_type": "json",
+        "data": {
+          "name": "mockpack-tmp-created",
+          "severity": "low"
+        }
+      },
+      "writes": true,
+      "throwaway_ids": [
+        "mockpack-tmp"
+      ]
+    },
+    {
+      "operation": "http_put",
+      "case": "ok-normal",
+      "kind": "success",
+      "params": {
+        "rest_api": "$env:MP_HTTP_BASE/api/items/4?owner=mockpack-tmp",
+        "body_type": "json",
+        "data": {
+          "name": "mockpack-tmp-put",
+          "severity": "medium"
+        }
+      },
+      "writes": true,
+      "throwaway_ids": [
+        "mockpack-tmp"
+      ]
+    },
+    {
+      "operation": "http_patch",
+      "case": "ok-normal",
+      "kind": "success",
+      "params": {
+        "rest_api": "$env:MP_HTTP_BASE/api/items/5?owner=mockpack-tmp",
+        "body_type": "json",
+        "data": {
+          "severity": "high"
+        }
+      },
+      "writes": true,
+      "throwaway_ids": [
+        "mockpack-tmp"
+      ]
+    },
+    {
+      "operation": "http_delete",
+      "case": "ok-normal",
+      "kind": "success",
+      "params": {
+        "rest_api": "$env:MP_HTTP_BASE/api/items/6?owner=mockpack-tmp"
+      },
+      "writes": true,
+      "throwaway_ids": [
+        "mockpack-tmp"
+      ]
+    },
+    {
+      "operation": "http_head",
+      "case": "ok-normal",
+      "kind": "success",
+      "params": {
+        "rest_api": "$env:MP_HTTP_BASE/api/items"
+      }
+    },
+    {
+      "operation": "http_options",
+      "case": "ok-normal",
+      "kind": "success",
+      "params": {
+        "rest_api": "$env:MP_HTTP_BASE/api/items"
+      }
+    },
+    {
+      "operation": "http_paginate",
+      "case": "ok-page-param",
+      "kind": "success",
+      "params": {
+        "rest_api": "$env:MP_HTTP_BASE/api/items",
+        "parameter": {
+          "size": 10
+        },
+        "pagination_mode": "page_param",
+        "items_path": "items",
+        "page_param_name": "page",
+        "start_page": 1,
+        "max_pages": 3
+      }
+    },
+    {
+      "operation": "http_paginate",
+      "case": "ok-link-header",
+      "kind": "success",
+      "params": {
+        "rest_api": "$env:MP_HTTP_BASE/api/items",
+        "parameter": {
+          "size": 10
+        },
+        "pagination_mode": "link_header",
+        "items_path": "items",
+        "max_pages": 3
+      }
+    },
+    {
+      "operation": "fetch_records",
+      "case": "ok-normal",
+      "kind": "success",
+      "params": {
+        "fetch_url": "$env:MP_HTTP_BASE/api/items",
+        "parameter": {
+          "page": 1,
+          "size": 5
+        },
+        "response_path": "items"
+      }
+    },
+    {
+      "operation": "fetch_records",
+      "case": "ok-page-param",
+      "kind": "success",
+      "params": {
+        "fetch_url": "$env:MP_HTTP_BASE/api/items",
+        "parameter": {
+          "size": 10
+        },
+        "response_path": "items",
+        "pagination_mode": "page_param",
+        "page_param_name": "page",
+        "max_pages": 2
+      }
+    },
+    {
+      "operation": "upload_file",
+      "case": "ok-multipart",
+      "kind": "success",
+      "params": {
+        "rest_api": "$env:MP_HTTP_BASE/api/upload?owner=mockpack-tmp",
+        "method": "POST",
+        "upload_mode": "multipart",
+        "file_path": "/private/tmp/claude-501/s/247368510285/scratchpad/cap/selfhost-local/upload/mockpack-tmp-upload.txt",
+        "filename": "mockpack-tmp-upload.txt",
+        "field_name": "file",
+        "content_type": "text/plain"
+      },
+      "writes": true,
+      "throwaway_ids": [
+        "mockpack-tmp"
+      ]
+    },
+    {
+      "operation": "upload_file",
+      "case": "err-missing-file",
+      "kind": "error",
+      "params": {
+        "rest_api": "$env:MP_HTTP_BASE/api/upload?owner=mockpack-tmp",
+        "method": "POST",
+        "upload_mode": "multipart",
+        "file_path": "/private/tmp/claude-501/s/247368510285/scratchpad/cap/selfhost-local/upload/mockpack-tmp-absent.txt"
+      },
+      "variant": "missing-file",
+      "writes": true,
+      "throwaway_ids": [
+        "mockpack-tmp"
+      ]
+    },
+    {
+      "operation": "download_file",
+      "case": "ok-normal",
+      "kind": "success",
+      "params": {
+        "rest_api": "$env:MP_HTTP_BASE/files/mockpack-tmp.txt",
+        "method": "GET",
+        "create_attachment": false,
+        "filename": "/private/tmp/claude-501/s/247368510285/scratchpad/cap/selfhost-local/download/mockpack-tmp-download.txt"
+      }
+    }
+  ],
+  "fields": {
+    "items": "keep",
+    "page": "keep",
+    "total": "keep",
+    "severity": "keep",
+    "id": "keep",
+    "uploaded": "keep",
+    "bytes": "keep",
+    "status": "keep",
+    "error": "keep",
+    "Content-Type": "keep",
+    "Server": "keep",
+    "Allow": "keep",
+    "headers": "keep",
+    "response": "keep",
+    "status_code": "keep",
+    "content_type": "keep",
+    "size": "keep",
+    "data": "keep",
+    "Date": "keep",
+    "count": "keep",
+    "next": "keep",
+    "rel": "keep",
+    "metadata": "keep",
+    "method": "keep",
+    "url_path": "keep",
+    "name": "text",
+    "owner": "text",
+    "message": "text",
+    "Link": "url",
+    "Location": "url",
+    "Host": "host",
+    "rest_api": "url",
+    "fetch_url": "url",
+    "filename": "text",
+    "file_path": "text",
+    "body": "text",
+    "content": "text",
+    "text": "text",
+    "mockpack-tmp": "text",
+    "mockpack_tmp": "text",
+    "file": "text",
+    "content_disposition": "text",
+    "etag": "text",
+    "Etag": "text",
+    "Set-Cookie": "text",
+    "server_url": "host",
+    "auth_type": "keep",
+    "bearer_token": "text",
+    "body_type": "keep",
+    "field_name": "text",
+    "items_path": "keep",
+    "mode": "keep",
+    "page_param_name": "keep",
+    "pagination_mode": "keep",
+    "response_path": "keep",
+    "type": "keep",
+    "upload_mode": "keep"
+  }
+}

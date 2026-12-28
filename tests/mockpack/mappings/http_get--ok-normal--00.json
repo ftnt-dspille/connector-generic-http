@@ -1,0 +1,126 @@
+{
+  "name": "http_get ok-normal step 0",
+  "priority": 5,
+  "request": {
+    "method": "GET",
+    "urlPath": "/",
+    "queryParameters": {
+      "page": {
+        "equalTo": "2"
+      },
+      "size": {
+        "equalTo": "4"
+      }
+    }
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json"
+    },
+    "jsonBody": {
+      "items": [
+        {
+          "id": 5,
+          "name": "text-81ffa863",
+          "severity": "high"
+        },
+        {
+          "id": 6,
+          "name": "text-ee195843",
+          "severity": "low"
+        },
+        {
+          "id": 7,
+          "name": "text-6abb42b5",
+          "severity": "medium"
+        },
+        {
+          "id": 8,
+          "name": "text-35d41576",
+          "severity": "high"
+        }
+      ],
+      "page": 2,
+      "total": 27
+    }
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "http_get",
+      "case": "ok-normal",
+      "step": 0,
+      "kind": "success",
+      "provenance": "recorded",
+      "auth": true,
+      "exchange": {
+        "query": {
+          "page": "2",
+          "size": "4"
+        },
+        "request_headers": {
+          "accept": "*/*"
+        },
+        "request_body": null
+      },
+      "case_meta": {
+        "config": {
+          "server_url": "host-877124e0",
+          "auth_type": "Bearer Token",
+          "bearer_token": "text-7c209580",
+          "timeout": 10,
+          "verify_ssl": false,
+          "max_retries": 0,
+          "return_on_error": true
+        },
+        "params": {
+          "rest_api": "https://h08f7c60b.example.com",
+          "parameter": {
+            "page": 2,
+            "size": 4
+          }
+        },
+        "variant": "normal",
+        "data_class": "synthetic",
+        "note": "",
+        "result": {
+          "status_code": 200,
+          "headers": {
+            "Server": "BaseHTTP/0.6 Python/3.11.18",
+            "Date": "Mon, 28 Dec 2026 23:25:41 GMT",
+            "Content-Type": "application/json",
+            "Link": "https://h3e426708.example.com",
+            "Content-Length": "284"
+          },
+          "body": {
+            "items": [
+              {
+                "id": 5,
+                "name": "text-81ffa863",
+                "severity": "high"
+              },
+              {
+                "id": 6,
+                "name": "text-ee195843",
+                "severity": "low"
+              },
+              {
+                "id": 7,
+                "name": "text-6abb42b5",
+                "severity": "medium"
+              },
+              {
+                "id": 8,
+                "name": "text-35d41576",
+                "severity": "high"
+              }
+            ],
+            "page": 2,
+            "total": 27
+          }
+        },
+        "error": null
+      }
+    }
+  }
+}

@@ -1,0 +1,232 @@
+{
+  "name": "fetch_records ok-page-param step 0",
+  "priority": 5,
+  "request": {
+    "method": "GET",
+    "urlPath": "/",
+    "queryParameters": {
+      "size": {
+        "equalTo": "10"
+      },
+      "page": {
+        "equalTo": "1"
+      }
+    }
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json"
+    },
+    "jsonBody": {
+      "items": [
+        {
+          "id": 1,
+          "name": "text-ec5f2a43",
+          "severity": "medium"
+        },
+        {
+          "id": 2,
+          "name": "text-8914e9cf",
+          "severity": "high"
+        },
+        {
+          "id": 3,
+          "name": "text-83c0619d",
+          "severity": "low"
+        },
+        {
+          "id": 4,
+          "name": "text-439ce1e1",
+          "severity": "medium"
+        },
+        {
+          "id": 5,
+          "name": "text-81ffa863",
+          "severity": "high"
+        },
+        {
+          "id": 6,
+          "name": "text-ee195843",
+          "severity": "low"
+        },
+        {
+          "id": 7,
+          "name": "text-6abb42b5",
+          "severity": "medium"
+        },
+        {
+          "id": 8,
+          "name": "text-35d41576",
+          "severity": "high"
+        },
+        {
+          "id": 9,
+          "name": "text-87b27871",
+          "severity": "low"
+        },
+        {
+          "id": 10,
+          "name": "text-d824e5f2",
+          "severity": "medium"
+        }
+      ],
+      "page": 1,
+      "total": 28
+    }
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "fetch_records",
+      "case": "ok-page-param",
+      "step": 0,
+      "kind": "success",
+      "provenance": "recorded",
+      "auth": true,
+      "exchange": {
+        "query": {
+          "size": "10",
+          "page": "1"
+        },
+        "request_headers": {
+          "accept": "*/*"
+        },
+        "request_body": null
+      },
+      "case_meta": {
+        "config": {
+          "server_url": "host-877124e0",
+          "auth_type": "Bearer Token",
+          "bearer_token": "text-7c209580",
+          "timeout": 10,
+          "verify_ssl": false,
+          "max_retries": 0,
+          "return_on_error": true
+        },
+        "params": {
+          "fetch_url": "https://h08f7c60b.example.com",
+          "parameter": {
+            "size": 10
+          },
+          "response_path": "items",
+          "pagination_mode": "page_param",
+          "page_param_name": "page",
+          "max_pages": 2
+        },
+        "variant": "normal",
+        "data_class": "synthetic",
+        "note": "",
+        "result": {
+          "items": [
+            {
+              "id": 1,
+              "name": "text-ec5f2a43",
+              "severity": "medium"
+            },
+            {
+              "id": 2,
+              "name": "text-8914e9cf",
+              "severity": "high"
+            },
+            {
+              "id": 3,
+              "name": "text-83c0619d",
+              "severity": "low"
+            },
+            {
+              "id": 4,
+              "name": "text-439ce1e1",
+              "severity": "medium"
+            },
+            {
+              "id": 5,
+              "name": "text-81ffa863",
+              "severity": "high"
+            },
+            {
+              "id": 6,
+              "name": "text-ee195843",
+              "severity": "low"
+            },
+            {
+              "id": 7,
+              "name": "text-6abb42b5",
+              "severity": "medium"
+            },
+            {
+              "id": 8,
+              "name": "text-35d41576",
+              "severity": "high"
+            },
+            {
+              "id": 9,
+              "name": "text-87b27871",
+              "severity": "low"
+            },
+            {
+              "id": 10,
+              "name": "text-d824e5f2",
+              "severity": "medium"
+            },
+            {
+              "id": 11,
+              "name": "text-0a014732",
+              "severity": "high"
+            },
+            {
+              "id": 12,
+              "name": "text-c4454a0c",
+              "severity": "low"
+            },
+            {
+              "id": 13,
+              "name": "text-d61f59da",
+              "severity": "medium"
+            },
+            {
+              "id": 14,
+              "name": "text-503fda56",
+              "severity": "high"
+            },
+            {
+              "id": 15,
+              "name": "text-e51cb7b6",
+              "severity": "low"
+            },
+            {
+              "id": 16,
+              "name": "text-8fa3514a",
+              "severity": "medium"
+            },
+            {
+              "id": 17,
+              "name": "text-14089be3",
+              "severity": "high"
+            },
+            {
+              "id": 18,
+              "name": "text-86142f63",
+              "severity": "low"
+            },
+            {
+              "id": 19,
+              "name": "text-c0892927",
+              "severity": "medium"
+            },
+            {
+              "id": 20,
+              "name": "text-a3b5530f",
+              "severity": "high"
+            }
+          ],
+          "pages_fetched": 2,
+          "truncated": true
+        },
+        "error": null
+      }
+    }
+  },
+  "scenarioName": "fetch_records--ok-page-param",
+  "requiredScenarioState": "Started",
+  "newScenarioState": "step-1"
+}

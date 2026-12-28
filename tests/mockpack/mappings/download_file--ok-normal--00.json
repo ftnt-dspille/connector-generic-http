@@ -1,0 +1,67 @@
+{
+  "name": "download_file ok-normal step 0",
+  "priority": 5,
+  "request": {
+    "method": "GET",
+    "urlPath": "/"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "text/plain"
+    },
+    "body": "replaced: the body was not JSON"
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "download_file",
+      "case": "ok-normal",
+      "step": 0,
+      "kind": "success",
+      "provenance": "recorded",
+      "auth": true,
+      "exchange": {
+        "query": {},
+        "request_headers": {
+          "accept": "*/*"
+        },
+        "request_body": null
+      },
+      "case_meta": {
+        "config": {
+          "server_url": "host-877124e0",
+          "auth_type": "Bearer Token",
+          "bearer_token": "text-7c209580",
+          "timeout": 10,
+          "verify_ssl": false,
+          "max_retries": 0,
+          "return_on_error": true
+        },
+        "params": {
+          "rest_api": "https://h43022d84.example.com",
+          "method": "GET",
+          "create_attachment": false,
+          "filename": "text-1e36211e"
+        },
+        "variant": "normal",
+        "data_class": "synthetic",
+        "note": "",
+        "result": {
+          "status_code": 200,
+          "headers": {
+            "Server": "BaseHTTP/0.6 Python/3.11.18",
+            "Date": "Mon, 28 Dec 2026 23:25:44 GMT",
+            "Content-Type": "text/plain",
+            "Content-Length": "23"
+          },
+          "downloaded": {
+            "filename": "text-71cc39c1",
+            "bytes": 23,
+            "file_path": "text-ef112382"
+          }
+        },
+        "error": null
+      }
+    }
+  }
+}

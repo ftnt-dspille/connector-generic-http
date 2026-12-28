@@ -1,0 +1,80 @@
+{
+  "name": "upload_file ok-multipart step 0",
+  "priority": 5,
+  "request": {
+    "method": "POST",
+    "urlPath": "/"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json"
+    },
+    "jsonBody": {
+      "uploaded": true,
+      "bytes": 210,
+      "name": "text-ed3f0c67"
+    }
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "upload_file",
+      "case": "ok-multipart",
+      "step": 0,
+      "kind": "success",
+      "provenance": "recorded",
+      "auth": true,
+      "exchange": {
+        "query": {},
+        "request_headers": {
+          "accept": "*/*",
+          "content-type": "multipart/form-data; boundary=4bc79f742c6b5e488f9ffe3a60b3fdfe"
+        },
+        "request_body": "replaced: the body was not JSON"
+      },
+      "case_meta": {
+        "config": {
+          "server_url": "host-877124e0",
+          "auth_type": "Bearer Token",
+          "bearer_token": "text-7c209580",
+          "timeout": 10,
+          "verify_ssl": false,
+          "max_retries": 0,
+          "return_on_error": true
+        },
+        "params": {
+          "rest_api": "https://h115a3810.example.com",
+          "method": "POST",
+          "upload_mode": "multipart",
+          "file_path": "text-78b890f9",
+          "filename": "text-ed3f0c67",
+          "field_name": "text-f7177392",
+          "content_type": "text/plain"
+        },
+        "variant": "normal",
+        "data_class": "synthetic",
+        "note": "",
+        "result": {
+          "status_code": 200,
+          "headers": {
+            "Server": "BaseHTTP/0.6 Python/3.11.18",
+            "Date": "Mon, 28 Dec 2026 23:25:44 GMT",
+            "Content-Type": "application/json",
+            "Content-Length": "67"
+          },
+          "body": {
+            "uploaded": true,
+            "bytes": 210,
+            "name": "text-ed3f0c67"
+          },
+          "uploaded": {
+            "filename": "text-ed3f0c67",
+            "bytes": 25,
+            "mode": "multipart"
+          }
+        },
+        "error": null
+      }
+    }
+  }
+}

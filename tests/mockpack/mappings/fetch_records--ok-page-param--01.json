@@ -1,0 +1,101 @@
+{
+  "name": "fetch_records ok-page-param step 1",
+  "priority": 5,
+  "request": {
+    "method": "GET",
+    "urlPath": "/",
+    "queryParameters": {
+      "size": {
+        "equalTo": "10"
+      },
+      "page": {
+        "equalTo": "2"
+      }
+    }
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json"
+    },
+    "jsonBody": {
+      "items": [
+        {
+          "id": 11,
+          "name": "text-0a014732",
+          "severity": "high"
+        },
+        {
+          "id": 12,
+          "name": "text-c4454a0c",
+          "severity": "low"
+        },
+        {
+          "id": 13,
+          "name": "text-d61f59da",
+          "severity": "medium"
+        },
+        {
+          "id": 14,
+          "name": "text-503fda56",
+          "severity": "high"
+        },
+        {
+          "id": 15,
+          "name": "text-e51cb7b6",
+          "severity": "low"
+        },
+        {
+          "id": 16,
+          "name": "text-8fa3514a",
+          "severity": "medium"
+        },
+        {
+          "id": 17,
+          "name": "text-14089be3",
+          "severity": "high"
+        },
+        {
+          "id": 18,
+          "name": "text-86142f63",
+          "severity": "low"
+        },
+        {
+          "id": 19,
+          "name": "text-c0892927",
+          "severity": "medium"
+        },
+        {
+          "id": 20,
+          "name": "text-a3b5530f",
+          "severity": "high"
+        }
+      ],
+      "page": 2,
+      "total": 28
+    }
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "fetch_records",
+      "case": "ok-page-param",
+      "step": 1,
+      "kind": "success",
+      "provenance": "recorded",
+      "auth": true,
+      "exchange": {
+        "query": {
+          "size": "10",
+          "page": "2"
+        },
+        "request_headers": {
+          "accept": "*/*"
+        },
+        "request_body": null
+      }
+    }
+  },
+  "scenarioName": "fetch_records--ok-page-param",
+  "requiredScenarioState": "step-1",
+  "newScenarioState": "step-2"
+}

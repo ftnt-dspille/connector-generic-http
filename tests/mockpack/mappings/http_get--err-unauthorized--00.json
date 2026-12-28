@@ -1,0 +1,56 @@
+{
+  "name": "http_get err-unauthorized step 0",
+  "priority": 5,
+  "request": {
+    "method": "GET",
+    "urlPath": "/"
+  },
+  "response": {
+    "status": 401,
+    "headers": {
+      "content-type": "application/json"
+    },
+    "jsonBody": {
+      "error": "unauthorized"
+    }
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "http_get",
+      "case": "err-unauthorized",
+      "step": 0,
+      "kind": "error",
+      "provenance": "recorded",
+      "auth": true,
+      "exchange": {
+        "query": {},
+        "request_headers": {
+          "accept": "*/*"
+        },
+        "request_body": null
+      },
+      "case_meta": {
+        "config": {
+          "server_url": "host-877124e0",
+          "auth_type": "Bearer Token",
+          "bearer_token": "text-8efbb63e",
+          "timeout": 10,
+          "verify_ssl": false,
+          "max_retries": 0,
+          "return_on_error": false
+        },
+        "params": {
+          "rest_api": "https://h08f7c60b.example.com"
+        },
+        "variant": "unauthorized",
+        "data_class": "synthetic",
+        "note": "",
+        "result": null,
+        "error": {
+          "type": "ConnectorError",
+          "message": "text-1c3e57d1"
+        }
+      }
+    }
+  }
+}

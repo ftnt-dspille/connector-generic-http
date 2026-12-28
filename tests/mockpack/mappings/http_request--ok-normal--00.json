@@ -1,0 +1,117 @@
+{
+  "name": "http_request ok-normal step 0",
+  "priority": 5,
+  "request": {
+    "method": "GET",
+    "urlPath": "/",
+    "queryParameters": {
+      "page": {
+        "equalTo": "1"
+      },
+      "size": {
+        "equalTo": "3"
+      }
+    }
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json"
+    },
+    "jsonBody": {
+      "items": [
+        {
+          "id": 1,
+          "name": "text-ec5f2a43",
+          "severity": "medium"
+        },
+        {
+          "id": 2,
+          "name": "text-8914e9cf",
+          "severity": "high"
+        },
+        {
+          "id": 3,
+          "name": "text-83c0619d",
+          "severity": "low"
+        }
+      ],
+      "page": 1,
+      "total": 27
+    }
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "http_request",
+      "case": "ok-normal",
+      "step": 0,
+      "kind": "success",
+      "provenance": "recorded",
+      "auth": true,
+      "exchange": {
+        "query": {
+          "page": "1",
+          "size": "3"
+        },
+        "request_headers": {
+          "accept": "*/*"
+        },
+        "request_body": null
+      },
+      "case_meta": {
+        "config": {
+          "server_url": "host-877124e0",
+          "auth_type": "Bearer Token",
+          "bearer_token": "text-7c209580",
+          "timeout": 10,
+          "verify_ssl": false,
+          "max_retries": 0,
+          "return_on_error": true
+        },
+        "params": {
+          "method": "GET",
+          "rest_api": "https://h08f7c60b.example.com",
+          "parameter": {
+            "page": 1,
+            "size": 3
+          }
+        },
+        "variant": "normal",
+        "data_class": "synthetic",
+        "note": "",
+        "result": {
+          "status_code": 200,
+          "headers": {
+            "Server": "BaseHTTP/0.6 Python/3.11.18",
+            "Date": "Mon, 28 Dec 2026 23:25:41 GMT",
+            "Content-Type": "application/json",
+            "Link": "https://hfa3fc1f5.example.com",
+            "Content-Length": "222"
+          },
+          "body": {
+            "items": [
+              {
+                "id": 1,
+                "name": "text-ec5f2a43",
+                "severity": "medium"
+              },
+              {
+                "id": 2,
+                "name": "text-8914e9cf",
+                "severity": "high"
+              },
+              {
+                "id": 3,
+                "name": "text-83c0619d",
+                "severity": "low"
+              }
+            ],
+            "page": 1,
+            "total": 27
+          }
+        },
+        "error": null
+      }
+    }
+  }
+}

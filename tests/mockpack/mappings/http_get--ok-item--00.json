@@ -1,0 +1,68 @@
+{
+  "name": "http_get ok-item step 0",
+  "priority": 5,
+  "request": {
+    "method": "GET",
+    "urlPath": "/"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json"
+    },
+    "jsonBody": {
+      "id": 3,
+      "name": "text-83c0619d",
+      "severity": "low"
+    }
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "http_get",
+      "case": "ok-item",
+      "step": 0,
+      "kind": "success",
+      "provenance": "recorded",
+      "auth": true,
+      "exchange": {
+        "query": {},
+        "request_headers": {
+          "accept": "*/*"
+        },
+        "request_body": null
+      },
+      "case_meta": {
+        "config": {
+          "server_url": "host-877124e0",
+          "auth_type": "Bearer Token",
+          "bearer_token": "text-7c209580",
+          "timeout": 10,
+          "verify_ssl": false,
+          "max_retries": 0,
+          "return_on_error": true
+        },
+        "params": {
+          "rest_api": "https://h260cc006.example.com"
+        },
+        "variant": "normal",
+        "data_class": "synthetic",
+        "note": "",
+        "result": {
+          "status_code": 200,
+          "headers": {
+            "Server": "BaseHTTP/0.6 Python/3.11.18",
+            "Date": "Mon, 28 Dec 2026 23:25:41 GMT",
+            "Content-Type": "application/json",
+            "Content-Length": "59"
+          },
+          "body": {
+            "id": 3,
+            "name": "text-83c0619d",
+            "severity": "low"
+          }
+        },
+        "error": null
+      }
+    }
+  }
+}

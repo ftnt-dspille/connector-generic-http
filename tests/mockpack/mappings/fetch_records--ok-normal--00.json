@@ -1,0 +1,126 @@
+{
+  "name": "fetch_records ok-normal step 0",
+  "priority": 5,
+  "request": {
+    "method": "GET",
+    "urlPath": "/",
+    "queryParameters": {
+      "page": {
+        "equalTo": "1"
+      },
+      "size": {
+        "equalTo": "5"
+      }
+    }
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json"
+    },
+    "jsonBody": {
+      "items": [
+        {
+          "id": 1,
+          "name": "text-ec5f2a43",
+          "severity": "medium"
+        },
+        {
+          "id": 2,
+          "name": "text-8914e9cf",
+          "severity": "high"
+        },
+        {
+          "id": 3,
+          "name": "text-83c0619d",
+          "severity": "low"
+        },
+        {
+          "id": 4,
+          "name": "text-439ce1e1",
+          "severity": "medium"
+        },
+        {
+          "id": 5,
+          "name": "text-81ffa863",
+          "severity": "high"
+        }
+      ],
+      "page": 1,
+      "total": 28
+    }
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "fetch_records",
+      "case": "ok-normal",
+      "step": 0,
+      "kind": "success",
+      "provenance": "recorded",
+      "auth": true,
+      "exchange": {
+        "query": {
+          "page": "1",
+          "size": "5"
+        },
+        "request_headers": {
+          "accept": "*/*"
+        },
+        "request_body": null
+      },
+      "case_meta": {
+        "config": {
+          "server_url": "host-877124e0",
+          "auth_type": "Bearer Token",
+          "bearer_token": "text-7c209580",
+          "timeout": 10,
+          "verify_ssl": false,
+          "max_retries": 0,
+          "return_on_error": true
+        },
+        "params": {
+          "fetch_url": "https://h08f7c60b.example.com",
+          "parameter": {
+            "page": 1,
+            "size": 5
+          },
+          "response_path": "items"
+        },
+        "variant": "normal",
+        "data_class": "synthetic",
+        "note": "",
+        "result": {
+          "records": [
+            {
+              "id": 1,
+              "name": "text-ec5f2a43",
+              "severity": "medium"
+            },
+            {
+              "id": 2,
+              "name": "text-8914e9cf",
+              "severity": "high"
+            },
+            {
+              "id": 3,
+              "name": "text-83c0619d",
+              "severity": "low"
+            },
+            {
+              "id": 4,
+              "name": "text-439ce1e1",
+              "severity": "medium"
+            },
+            {
+              "id": 5,
+              "name": "text-81ffa863",
+              "severity": "high"
+            }
+          ],
+          "count": 5
+        },
+        "error": null
+      }
+    }
+  }
+}
